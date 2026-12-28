@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Virat Kohli</title>
+<meta name="application-name" content="Virat Kohli" />
+<meta name="apple-mobile-web-app-title" content="Virat Kohli" />
+<meta name="theme-color" content="#0f172a" />
+<meta property="og:title" content="Virat Kohli" />
+<meta property="og:image" content="virat_kohli.jpg" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --accent2: #f59e0b; --accent3: #10b981; --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 18px; line-height: 1.45; }
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; min-width: 0; }
+  .hero { display: flex; flex-wrap: nowrap; align-items: center; gap: 22px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; margin-bottom: 16px; overflow: hidden; }
+  .hero-photo { flex: 0 0 auto; width: 146px; height: 188px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(56,189,248,.45); box-shadow: 0 10px 28px rgba(0,0,0,.45); background: #e5e7eb; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .hero-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .eyebrow { color: var(--accent2); font-size: 0.78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .subtitle { color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+  .subtitle code { font-size: 0.82rem; }
+  .badge { background: rgba(56,189,248,.15); color: var(--accent); border: 1px solid rgba(56,189,248,.35); padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.83rem; color: var(--muted); }
+  .hero-stats strong { color: var(--text); font-weight: 700; }
+  .career-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .status-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .status-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .status-fmt { font-size: 0.94rem; font-weight: 800; letter-spacing: .02em; }
+  .status-pill-ret { background: rgba(239,68,68,.16); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .status-pill-act { background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .status-date { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+  .status-meta { font-size: 0.77rem; color: var(--muted); }
+  .controls { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; display: flex; flex-wrap: nowrap; gap: 10px; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; min-width: 0; }
+  .control-group { display: flex; flex-direction: column; gap: 3px; font-size: 0.7rem; color: var(--muted); white-space: nowrap; min-width: 0; }
+  .control-group .row { display: flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; font-size: 0.78rem; min-width: 0; }
+  select, input[type="search"], button { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 4px 8px; font-size: 0.78rem; height: 28px; }
+  select { width: 132px; max-width: 100%; }
+  input[type="search"] { width: 130px; max-width: 100%; }
+  .pills { display: flex; gap: 4px; flex-wrap: nowrap; }
+  .pill { cursor: pointer; padding: 3px 9px; height: 28px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 0.74rem; font-weight: 600; transition: .15s; white-space: nowrap; }
+  .pill.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.reset { cursor: pointer; padding: 3px 11px; height: 28px; background: transparent; border-color: var(--border); color: var(--muted); font-size: 0.74rem; font-weight: 600; align-self: flex-end; flex: 0 0 auto; white-space: nowrap; }
+  button.reset:hover { color: var(--text); border-color: var(--accent); }
+  input[type="range"] { accent-color: var(--accent); width: 78px; min-width: 48px; }
+  .kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; overflow: hidden; }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 { font-size: 0.96rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .card h2 span { font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+  .bar-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 82px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.81rem; }
+  .bar-track { background: var(--bg); height: 15px; border-radius: 5px; overflow: hidden; min-width: 0; }
+  .bar-fill { height: 100%; border-radius: 5px; transition: width .25s ease; }
+  .bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; white-space: nowrap; font-size: 0.78rem; }
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .donut-svg { width: 100%; max-width: 205px; height: auto; }
+  .donut-legend { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; font-size: 0.75rem; }
+  .donut-item { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .donut-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+  .donut-lbl { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .donut-num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); white-space: nowrap; }
+  svg { width: 100%; height: auto; display: block; }
+  .table-wrap { width: 100%; overflow-x: auto; max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .chart-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .chart-scroll svg { width: 100%; min-width: 580px; height: auto; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: #162032; color: var(--muted); font-weight: 600; z-index: 1; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag-100 { background: rgba(239,68,68,.2); color: #fca5a5; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+  .tag-50 { background: rgba(56,189,248,.2); color: #7dd3fc; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+  .tag-0 { background: rgba(148,163,184,.2); color: #cbd5e1; padding: 2px 7px; border-radius: 6px; }
+  .tag-mock { background: rgba(245,158,11,.18); color: #fcd34d; padding: 1px 6px; border-radius: 5px; font-size: 0.7rem; font-weight: 700; }
+  .tag-actual { background: rgba(16,185,129,.18); color: #6ee7b7; padding: 1px 6px; border-radius: 5px; font-size: 0.7rem; font-weight: 600; }
+  footer { color: var(--muted); font-size: 0.76rem; text-align: center; padding: 8px 4px 2px; line-height: 1.5; }
+  @media (max-width: 1120px) {
+    .controls { flex-wrap: wrap; justify-content: flex-start; gap: 10px 14px; }
+    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .career-status { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .status-card { padding: 10px 12px; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .hero { flex-direction: column; text-align: center; padding: 16px; gap: 14px; }
+    .hero-photo { width: 126px; height: 162px; }
+    .hero-top { justify-content: center; }
+    h1 { font-size: 1.35rem; }
+    .subtitle { font-size: 0.82rem; }
+    .hero-stats { justify-content: center; gap: 6px 14px; font-size: 0.78rem; }
+    .career-status { grid-template-columns: 1fr; gap: 8px; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; align-items: end; }
+    .control-group.full-sm { grid-column: 1 / -1; }
+    .pills { flex-wrap: wrap; }
+    .control-group .row { width: 100%; }
+    input[type="range"] { flex: 1 1 0; width: 100%; }
+    select, input[type="search"] { width: 100%; max-width: 100%; }
+    button.reset { grid-column: 1 / -1; width: 100%; justify-self: stretch; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .kpi { padding: 10px 12px; }
+    .kpi:last-child { grid-column: 1 / -1; text-align: center; }
+    .kpi .value { font-size: 1.35rem; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .card { padding: 14px; }
+    .bar-row { grid-template-columns: 82px minmax(0, 1fr) 74px; gap: 6px; font-size: 0.78rem; }
+    .donut-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-photo"><img src="virat_kohli.jpg" alt="Virat Kohli — King Kohli" /></div>
+    <div class="hero-info">
+      <div class="hero-top">
+        <span class="eyebrow">ICC International Career · 19 Years (2008–2026)</span>
+        <div class="badge" id="statusBadge">623 innings shown</div>
+      </div>
+      <h1>Virat Kohli Score Analytics — Live Dashboard</h1>
+      <div class="subtitle">2008–Jul 2022 from <code>Sources/Source.csv</code> (Actual) + Aug 2022–Dec 2026 profile-aligned mock continuation · Filter in real time</div>
+      <div class="hero-stats">
+        <span>Career Runs: <strong>28,700</strong></span>
+        <span>Highest Score: <strong>254</strong></span>
+        <span>Centuries: <strong>88</strong></span>
+        <span>Half-Centuries: <strong>148</strong></span>
+        <span>Best Ground: <strong>Mirpur (1,329)</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="career-status" aria-label="Format retirement status">
+    <div class="status-card">
+      <div class="status-head">
+        <span class="status-fmt">T20I Cricket</span>
+        <span class="status-pill-ret">Retired</span>
+      </div>
+      <div class="status-date">Retired: 29 June 2024</div>
+      <div class="status-meta">Debut: 12 Jun 2010 · Final: 29 Jun 2024 vs South Africa (Barbados)</div>
+    </div>
+    <div class="status-card">
+      <div class="status-head">
+        <span class="status-fmt">Test Cricket</span>
+        <span class="status-pill-ret">Retired</span>
+      </div>
+      <div class="status-date">Retired: 12 May 2025 · Cap #269</div>
+      <div class="status-meta">Debut: 20 Jun 2011 · Final: 3 Jan 2025 vs Australia (Sydney)</div>
+    </div>
+    <div class="status-card">
+      <div class="status-head">
+        <span class="status-fmt">ODI Cricket</span>
+        <span class="status-pill-act">Active</span>
+      </div>
+      <div class="status-date">Playing (ODI Specialist)</div>
+      <div class="status-meta">Debut: 18 Aug 2008 · Active through December 2026</div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="control-group full-sm">
+      <span>Data Scope</span>
+      <div class="pills" id="scopePills">
+        <button class="pill active" data-scope="ALL">All</button>
+        <button class="pill" data-scope="actual">Actual</button>
+        <button class="pill" data-scope="mock">Mock</button>
+      </div>
+    </div>
+    <div class="control-group full-sm">
+      <span>Format</span>
+      <div class="pills" id="formatPills">
+        <button class="pill active" data-fmt="ALL">All</button>
+        <button class="pill" data-fmt="ODI">ODI</button>
+        <button class="pill" data-fmt="Test">Test</button>
+        <button class="pill" data-fmt="T20">T20</button>
+      </div>
+    </div>
+    <div class="control-group full-sm">
+      <span>Year Range</span>
+      <div class="row">
+        <span id="yMinLbl">2008</span>
+        <input type="range" id="yMin" min="2008" max="2026" value="2008" />
+        <span>–</span>
+        <input type="range" id="yMax" min="2008" max="2026" value="2026" />
+        <span id="yMaxLbl">2026</span>
+      </div>
+    </div>
+    <div class="control-group">
+      <span>Opponent</span>
+      <select id="oppSel"><option value="ALL">All Opponents</option></select>
+    </div>
+    <div class="control-group">
+      <span>Search Venue</span>
+      <input type="search" id="groundSearch" placeholder="Search venue..." />
+    </div>
+    <button class="reset" id="resetBtn">Reset</button>
+  </section>
+
+  <section class="kpis" id="kpiGrid"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Runs by Opponent <span>Top 10</span></h2>
+      <div id="oppBars"></div>
+    </div>
+    <div class="card">
+      <h2>Format Breakdown <span>Runs & Avg</span></h2>
+      <div id="fmtBars"></div>
+      <h2 style="margin-top:16px">Top Grounds <span>By Runs</span></h2>
+      <div id="groundBars"></div>
+    </div>
+    <div class="card">
+      <h2>Innings by Opponent <span>Distribution</span></h2>
+      <div class="donut-wrap" id="oppDonut"></div>
+    </div>
+    <div class="card wide">
+      <h2>Runs per Year Trend <span id="trendSub"></span></h2>
+      <div class="chart-scroll" id="yearChart"></div>
+    </div>
+    <div class="card wide">
+      <h2>Innings Log <span id="logCount"></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">#</th><th>Date</th><th>Format</th><th>Opponent</th><th>Ground</th><th>Source</th><th class="num">Runs</th></tr></thead>
+          <tbody id="inningsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>Note: Runs/Innings = sum(runs) / innings (Source.csv has no Not-Out column). Original 516 innings (2008–Jul 2022) + 107 profile-aligned mock continuation innings (Aug 2022–Dec 2026) = 623 innings, 28,700 runs, 88 centuries (57 ODI, 30 Test, 1 T20).</footer>
+</div>
+
+<script>
+const RAW = [{"m":1,"r":12,"o":"SriLanka","g":"Dambulla","d":"2008-08-18","y":2008,"f":"ODI","t":"actual"},{"m":2,"r":37,"o":"SriLanka","g":"Dambulla","d":"2008-08-20","y":2008,"f":"ODI","t":"actual"},{"m":3,"r":25,"o":"SriLanka","g":"Colombo(RPS)","d":"2008-08-24","y":2008,"f":"ODI","t":"actual"},{"m":4,"r":54,"o":"SriLanka","g":"Colombo(RPS)","d":"2008-08-27","y":2008,"f":"ODI","t":"actual"},{"m":5,"r":31,"o":"SriLanka","g":"Colombo(RPS)","d":"2008-08-29","y":2008,"f":"ODI","t":"actual"},{"m":6,"r":2,"o":"SriLanka","g":"Colombo(RPS)","d":"2009-09-14","y":2009,"f":"ODI","t":"actual"},{"m":7,"r":16,"o":"Pakistan","g":"Centurion","d":"2009-09-26","y":2009,"f":"ODI","t":"actual"},{"m":8,"r":79,"o":"WestIndies","g":"Johannesburg","d":"2009-09-30","y":2009,"f":"ODI","t":"actual"},{"m":9,"r":30,"o":"Australia","g":"Vadodara","d":"2009-10-25","y":2009,"f":"ODI","t":"actual"},{"m":10,"r":10,"o":"Australia","g":"Mohali","d":"2009-11-02","y":2009,"f":"ODI","t":"actual"},{"m":11,"r":27,"o":"SriLanka","g":"Rajkot","d":"2009-12-15","y":2009,"f":"ODI","t":"actual"},{"m":12,"r":54,"o":"SriLanka","g":"Nagpur","d":"2009-12-18","y":2009,"f":"ODI","t":"actual"},{"m":13,"r":107,"o":"SriLanka","g":"Kolkata","d":"2009-12-24","y":2009,"f":"ODI","t":"actual"},{"m":14,"r":9,"o":"SriLanka","g":"Mirpur","d":"2010-01-05","y":2010,"f":"ODI","t":"actual"},{"m":15,"r":91,"o":"Bangladesh","g":"Mirpur","d":"2010-01-07","y":2010,"f":"ODI","t":"actual"},{"m":16,"r":71,"o":"SriLanka","g":"Mirpur","d":"2010-01-10","y":2010,"f":"ODI","t":"actual"},{"m":17,"r":102,"o":"Bangladesh","g":"Mirpur","d":"2010-01-11","y":2010,"f":"ODI","t":"actual"},{"m":18,"r":2,"o":"SriLanka","g":"Mirpur","d":"2010-01-13","y":2010,"f":"ODI","t":"actual"},{"m":19,"r":31,"o":"SouthAfrica","g":"Jaipur","d":"2010-02-21","y":2010,"f":"ODI","t":"actual"},{"m":20,"r":57,"o":"SouthAfrica","g":"Ahmedabad","d":"2010-02-27","y":2010,"f":"ODI","t":"actual"},{"m":21,"r":0,"o":"Zimbabwe","g":"Bulawayo","d":"2010-05-28","y":2010,"f":"ODI","t":"actual"},{"m":22,"r":82,"o":"SriLanka","g":"Bulawayo","d":"2010-05-30","y":2010,"f":"ODI","t":"actual"},{"m":23,"r":18,"o":"Zimbabwe","g":"Harare","d":"2010-06-03","y":2010,"f":"ODI","t":"actual"},{"m":24,"r":68,"o":"SriLanka","g":"Harare","d":"2010-06-05","y":2010,"f":"ODI","t":"actual"},{"m":25,"r":26,"o":"Zimbabwe","g":"Harare","d":"2010-06-12","y":2010,"f":"T20","t":"actual"},{"m":26,"r":11,"o":"Bangladesh","g":"Dambulla","d":"2010-06-16","y":2010,"f":"ODI","t":"actual"},{"m":27,"r":18,"o":"Pakistan","g":"Dambulla","d":"2010-06-19","y":2010,"f":"ODI","t":"actual"},{"m":28,"r":10,"o":"SriLanka","g":"Dambulla","d":"2010-06-22","y":2010,"f":"ODI","t":"actual"},{"m":29,"r":28,"o":"SriLanka","g":"Dambulla","d":"2010-06-24","y":2010,"f":"ODI","t":"actual"},{"m":30,"r":0,"o":"SriLanka","g":"Dambulla","d":"2010-08-16","y":2010,"f":"ODI","t":"actual"},{"m":31,"r":8,"o":"NewZealand","g":"Dambulla","d":"2010-08-25","y":2010,"f":"ODI","t":"actual"},{"m":32,"r":37,"o":"SriLanka","g":"Dambulla","d":"2010-08-28","y":2010,"f":"ODI","t":"actual"},{"m":33,"r":118,"o":"Australia","g":"Visakhapatnam","d":"2010-10-20","y":2010,"f":"ODI","t":"actual"},{"m":34,"r":105,"o":"NewZealand","g":"Guwahati","d":"2010-11-28","y":2010,"f":"ODI","t":"actual"},{"m":35,"r":64,"o":"NewZealand","g":"Jaipur","d":"2010-12-01","y":2010,"f":"ODI","t":"actual"},{"m":36,"r":63,"o":"NewZealand","g":"Vadodara","d":"2010-12-04","y":2010,"f":"ODI","t":"actual"},{"m":37,"r":0,"o":"NewZealand","g":"Bengaluru","d":"2010-12-07","y":2010,"f":"ODI","t":"actual"},{"m":38,"r":2,"o":"NewZealand","g":"Chennai","d":"2010-12-10","y":2010,"f":"ODI","t":"actual"},{"m":39,"r":28,"o":"SouthAfrica","g":"Durban","d":"2011-01-09","y":2011,"f":"T20","t":"actual"},{"m":40,"r":54,"o":"SouthAfrica","g":"Durban","d":"2011-01-12","y":2011,"f":"ODI","t":"actual"},{"m":41,"r":22,"o":"SouthAfrica","g":"Johannesburg","d":"2011-01-15","y":2011,"f":"ODI","t":"actual"},{"m":42,"r":28,"o":"SouthAfrica","g":"CapeTown","d":"2011-01-18","y":2011,"f":"ODI","t":"actual"},{"m":43,"r":87,"o":"SouthAfrica","g":"Gqeberha","d":"2011-01-21","y":2011,"f":"ODI","t":"actual"},{"m":44,"r":2,"o":"SouthAfrica","g":"Centurion","d":"2011-01-23","y":2011,"f":"ODI","t":"actual"},{"m":45,"r":100,"o":"Bangladesh","g":"Mirpur","d":"2011-02-19","y":2011,"f":"ODI","t":"actual"},{"m":46,"r":8,"o":"England","g":"Bengaluru","d":"2011-02-27","y":2011,"f":"ODI","t":"actual"},{"m":47,"r":34,"o":"Ireland","g":"Bengaluru","d":"2011-03-06","y":2011,"f":"ODI","t":"actual"},{"m":48,"r":12,"o":"Netherlands","g":"Delhi","d":"2011-03-09","y":2011,"f":"ODI","t":"actual"},{"m":49,"r":1,"o":"SouthAfrica","g":"Nagpur","d":"2011-03-12","y":2011,"f":"ODI","t":"actual"},{"m":50,"r":59,"o":"WestIndies","g":"Chennai","d":"2011-03-20","y":2011,"f":"ODI","t":"actual"},{"m":51,"r":24,"o":"Australia","g":"Ahmedabad","d":"2011-03-24","y":2011,"f":"ODI","t":"actual"},{"m":52,"r":9,"o":"Pakistan","g":"Mohali","d":"2011-03-30","y":2011,"f":"ODI","t":"actual"},{"m":53,"r":35,"o":"SriLanka","g":"Wankhede","d":"2011-04-02","y":2011,"f":"ODI","t":"actual"},{"m":54,"r":14,"o":"WestIndies","g":"PortofSpain","d":"2011-06-04","y":2011,"f":"T20","t":"actual"},{"m":55,"r":2,"o":"WestIndies","g":"PortofSpain","d":"2011-06-06","y":2011,"f":"ODI","t":"actual"},{"m":56,"r":81,"o":"WestIndies","g":"PortofSpain","d":"2011-06-08","y":2011,"f":"ODI","t":"actual"},{"m":57,"r":0,"o":"WestIndies","g":"NorthSound","d":"2011-06-11","y":2011,"f":"ODI","t":"actual"},{"m":58,"r":22,"o":"WestIndies","g":"NorthSound","d":"2011-06-13","y":2011,"f":"ODI","t":"actual"},{"m":59,"r":94,"o":"WestIndies","g":"Kingston","d":"2011-06-16","y":2011,"f":"ODI","t":"actual"},{"m":60,"r":4,"o":"WestIndies","g":"Kingston","d":"2011-06-20","y":2011,"f":"Test","t":"actual"},{"m":61,"r":15,"o":"WestIndies","g":"Kingston","d":"2011-06-20","y":2011,"f":"Test","t":"actual"},{"m":62,"r":0,"o":"WestIndies","g":"Bridgetown","d":"2011-06-28","y":2011,"f":"Test","t":"actual"},{"m":63,"r":27,"o":"WestIndies","g":"Bridgetown","d":"2011-06-28","y":2011,"f":"Test","t":"actual"},{"m":64,"r":30,"o":"WestIndies","g":"Roseau","d":"2011-07-06","y":2011,"f":"Test","t":"actual"},{"m":65,"r":4,"o":"England","g":"Manchester","d":"2011-08-31","y":2011,"f":"T20","t":"actual"},{"m":66,"r":55,"o":"England","g":"Chester-le-Street","d":"2011-09-03","y":2011,"f":"ODI","t":"actual"},{"m":67,"r":9,"o":"England","g":"Southampton","d":"2011-09-06","y":2011,"f":"ODI","t":"actual"},{"m":68,"r":7,"o":"England","g":"TheOval","d":"2011-09-09","y":2011,"f":"ODI","t":"actual"},{"m":69,"r":16,"o":"England","g":"Lord's","d":"2011-09-11","y":2011,"f":"ODI","t":"actual"},{"m":70,"r":107,"o":"England","g":"Cardiff","d":"2011-09-16","y":2011,"f":"ODI","t":"actual"},{"m":71,"r":37,"o":"England","g":"Hyderabad(Deccan)","d":"2011-10-14","y":2011,"f":"ODI","t":"actual"},{"m":72,"r":112,"o":"England","g":"Delhi","d":"2011-10-17","y":2011,"f":"ODI","t":"actual"},{"m":73,"r":35,"o":"England","g":"Mohali","d":"2011-10-20","y":2011,"f":"ODI","t":"actual"},{"m":74,"r":86,"o":"England","g":"Wankhede","d":"2011-10-23","y":2011,"f":"ODI","t":"actual"},{"m":75,"r":0,"o":"England","g":"Kolkata","d":"2011-10-25","y":2011,"f":"ODI","t":"actual"},{"m":76,"r":15,"o":"England","g":"Kolkata","d":"2011-10-29","y":2011,"f":"T20","t":"actual"},{"m":77,"r":52,"o":"WestIndies","g":"Wankhede","d":"2011-11-22","y":2011,"f":"Test","t":"actual"},{"m":78,"r":63,"o":"WestIndies","g":"Wankhede","d":"2011-11-22","y":2011,"f":"Test","t":"actual"},{"m":79,"r":3,"o":"WestIndies","g":"Cuttack","d":"2011-11-29","y":2011,"f":"ODI","t":"actual"},{"m":80,"r":117,"o":"WestIndies","g":"Visakhapatnam","d":"2011-12-02","y":2011,"f":"ODI","t":"actual"},{"m":81,"r":20,"o":"WestIndies","g":"Ahmedabad","d":"2011-12-05","y":2011,"f":"ODI","t":"actual"},{"m":82,"r":23,"o":"WestIndies","g":"Indore","d":"2011-12-08","y":2011,"f":"ODI","t":"actual"},{"m":83,"r":80,"o":"WestIndies","g":"Chennai","d":"2011-12-11","y":2011,"f":"ODI","t":"actual"},{"m":84,"r":11,"o":"Australia","g":"Melbourne","d":"2011-12-26","y":2011,"f":"Test","t":"actual"},{"m":85,"r":0,"o":"Australia","g":"Melbourne","d":"2011-12-26","y":2011,"f":"Test","t":"actual"},{"m":86,"r":23,"o":"Australia","g":"Sydney","d":"2012-01-03","y":2012,"f":"Test","t":"actual"},{"m":87,"r":9,"o":"Australia","g":"Sydney","d":"2012-01-03","y":2012,"f":"Test","t":"actual"},{"m":88,"r":44,"o":"Australia","g":"Perth","d":"2012-01-13","y":2012,"f":"Test","t":"actual"},{"m":89,"r":75,"o":"Australia","g":"Perth","d":"2012-01-13","y":2012,"f":"Test","t":"actual"},{"m":90,"r":116,"o":"Australia","g":"Adelaide","d":"2012-01-24","y":2012,"f":"Test","t":"actual"},{"m":91,"r":22,"o":"Australia","g":"Adelaide","d":"2012-01-24","y":2012,"f":"Test","t":"actual"},{"m":92,"r":22,"o":"Australia","g":"Sydney","d":"2012-02-01","y":2012,"f":"T20","t":"actual"},{"m":93,"r":31,"o":"Australia","g":"Melbourne","d":"2012-02-03","y":2012,"f":"T20","t":"actual"},{"m":94,"r":31,"o":"Australia","g":"Melbourne","d":"2012-02-05","y":2012,"f":"ODI","t":"actual"},{"m":95,"r":77,"o":"SriLanka","g":"Perth","d":"2012-02-08","y":2012,"f":"ODI","t":"actual"},{"m":96,"r":18,"o":"Australia","g":"Adelaide","d":"2012-02-12","y":2012,"f":"ODI","t":"actual"},{"m":97,"r":15,"o":"SriLanka","g":"Adelaide","d":"2012-02-14","y":2012,"f":"ODI","t":"actual"},{"m":98,"r":12,"o":"Australia","g":"Brisbane","d":"2012-02-19","y":2012,"f":"ODI","t":"actual"},{"m":99,"r":66,"o":"SriLanka","g":"Brisbane","d":"2012-02-21","y":2012,"f":"ODI","t":"actual"},{"m":100,"r":21,"o":"Australia","g":"Sydney","d":"2012-02-26","y":2012,"f":"ODI","t":"actual"},{"m":101,"r":133,"o":"SriLanka","g":"Hobart","d":"2012-02-28","y":2012,"f":"ODI","t":"actual"},{"m":102,"r":108,"o":"SriLanka","g":"Mirpur","d":"2012-03-13","y":2012,"f":"ODI","t":"actual"},{"m":103,"r":66,"o":"Bangladesh","g":"Mirpur","d":"2012-03-16","y":2012,"f":"ODI","t":"actual"},{"m":104,"r":183,"o":"Pakistan","g":"Mirpur","d":"2012-03-18","y":2012,"f":"ODI","t":"actual"},{"m":105,"r":106,"o":"SriLanka","g":"Hambantota","d":"2012-07-21","y":2012,"f":"ODI","t":"actual"},{"m":106,"r":1,"o":"SriLanka","g":"Hambantota","d":"2012-07-24","y":2012,"f":"ODI","t":"actual"},{"m":107,"r":38,"o":"SriLanka","g":"Colombo(RPS)","d":"2012-07-28","y":2012,"f":"ODI","t":"actual"},{"m":108,"r":128,"o":"SriLanka","g":"Colombo(RPS)","d":"2012-07-31","y":2012,"f":"ODI","t":"actual"},{"m":109,"r":23,"o":"SriLanka","g":"Pallekele","d":"2012-08-04","y":2012,"f":"ODI","t":"actual"},{"m":110,"r":68,"o":"SriLanka","g":"Pallekele","d":"2012-08-07","y":2012,"f":"T20","t":"actual"},{"m":111,"r":58,"o":"NewZealand","g":"Hyderabad(Deccan)","d":"2012-08-23","y":2012,"f":"Test","t":"actual"},{"m":112,"r":103,"o":"NewZealand","g":"Bengaluru","d":"2012-08-31","y":2012,"f":"Test","t":"actual"},{"m":113,"r":51,"o":"NewZealand","g":"Bengaluru","d":"2012-08-31","y":2012,"f":"Test","t":"actual"},{"m":114,"r":70,"o":"NewZealand","g":"Chennai","d":"2012-09-11","y":2012,"f":"T20","t":"actual"},{"m":115,"r":50,"o":"Afghanistan","g":"Colombo(RPS)","d":"2012-09-19","y":2012,"f":"T20","t":"actual"},{"m":116,"r":40,"o":"England","g":"Colombo(RPS)","d":"2012-09-23","y":2012,"f":"T20","t":"actual"},{"m":117,"r":15,"o":"Australia","g":"Colombo(RPS)","d":"2012-09-28","y":2012,"f":"T20","t":"actual"},{"m":118,"r":78,"o":"Pakistan","g":"Colombo(RPS)","d":"2012-09-30","y":2012,"f":"T20","t":"actual"},{"m":119,"r":2,"o":"SouthAfrica","g":"Colombo(RPS)","d":"2012-10-02","y":2012,"f":"T20","t":"actual"},{"m":120,"r":19,"o":"England","g":"Ahmedabad","d":"2012-11-15","y":2012,"f":"Test","t":"actual"},{"m":121,"r":14,"o":"England","g":"Ahmedabad","d":"2012-11-15","y":2012,"f":"Test","t":"actual"},{"m":122,"r":19,"o":"England","g":"Wankhede","d":"2012-11-23","y":2012,"f":"Test","t":"actual"},{"m":123,"r":7,"o":"England","g":"Wankhede","d":"2012-11-23","y":2012,"f":"Test","t":"actual"},{"m":124,"r":6,"o":"England","g":"Kolkata","d":"2012-12-05","y":2012,"f":"Test","t":"actual"},{"m":125,"r":20,"o":"England","g":"Kolkata","d":"2012-12-05","y":2012,"f":"Test","t":"actual"},{"m":126,"r":103,"o":"England","g":"Nagpur","d":"2012-12-13","y":2012,"f":"Test","t":"actual"},{"m":127,"r":21,"o":"England","g":"Pune","d":"2012-12-20","y":2012,"f":"T20","t":"actual"},{"m":128,"r":38,"o":"England","g":"Wankhede","d":"2012-12-22","y":2012,"f":"T20","t":"actual"},{"m":129,"r":9,"o":"Pakistan","g":"Bengaluru","d":"2012-12-25","y":2012,"f":"T20","t":"actual"},{"m":130,"r":27,"o":"Pakistan","g":"Ahmedabad","d":"2012-12-28","y":2012,"f":"T20","t":"actual"},{"m":131,"r":0,"o":"Pakistan","g":"Chennai","d":"2012-12-30","y":2012,"f":"ODI","t":"actual"},{"m":132,"r":6,"o":"Pakistan","g":"Kolkata","d":"2013-01-03","y":2013,"f":"ODI","t":"actual"},{"m":133,"r":7,"o":"Pakistan","g":"Delhi","d":"2013-01-06","y":2013,"f":"ODI","t":"actual"},{"m":134,"r":15,"o":"England","g":"Rajkot","d":"2013-01-11","y":2013,"f":"ODI","t":"actual"},{"m":135,"r":37,"o":"England","g":"Kochi","d":"2013-01-15","y":2013,"f":"ODI","t":"actual"},{"m":136,"r":77,"o":"England","g":"Ranchi","d":"2013-01-19","y":2013,"f":"ODI","t":"actual"},{"m":137,"r":26,"o":"England","g":"Mohali","d":"2013-01-23","y":2013,"f":"ODI","t":"actual"},{"m":138,"r":0,"o":"England","g":"Dharamsala","d":"2013-01-27","y":2013,"f":"ODI","t":"actual"},{"m":139,"r":107,"o":"Australia","g":"Chennai","d":"2013-02-22","y":2013,"f":"Test","t":"actual"},{"m":140,"r":34,"o":"Australia","g":"Hyderabad(Deccan)","d":"2013-03-02","y":2013,"f":"Test","t":"actual"},{"m":141,"r":67,"o":"Australia","g":"Mohali","d":"2013-03-14","y":2013,"f":"Test","t":"actual"},{"m":142,"r":34,"o":"Australia","g":"Mohali","d":"2013-03-14","y":2013,"f":"Test","t":"actual"},{"m":143,"r":1,"o":"Australia","g":"Delhi","d":"2013-03-22","y":2013,"f":"Test","t":"actual"},{"m":144,"r":41,"o":"Australia","g":"Delhi","d":"2013-03-22","y":2013,"f":"Test","t":"actual"},{"m":145,"r":31,"o":"SouthAfrica","g":"Cardiff","d":"2013-06-06","y":2013,"f":"ODI","t":"actual"},{"m":146,"r":22,"o":"WestIndies","g":"TheOval","d":"2013-06-11","y":2013,"f":"ODI","t":"actual"},{"m":147,"r":22,"o":"Pakistan","g":"Birmingham","d":"2013-06-15","y":2013,"f":"ODI","t":"actual"},{"m":148,"r":58,"o":"SriLanka","g":"Cardiff","d":"2013-06-20","y":2013,"f":"ODI","t":"actual"},{"m":149,"r":43,"o":"England","g":"Birmingham","d":"2013-06-23","y":2013,"f":"ODI","t":"actual"},{"m":150,"r":11,"o":"WestIndies","g":"Kingston","d":"2013-06-30","y":2013,"f":"ODI","t":"actual"},{"m":151,"r":2,"o":"SriLanka","g":"Kingston","d":"2013-07-02","y":2013,"f":"ODI","t":"actual"},{"m":152,"r":102,"o":"WestIndies","g":"PortofSpain","d":"2013-07-05","y":2013,"f":"ODI","t":"actual"},{"m":153,"r":31,"o":"SriLanka","g":"PortofSpain","d":"2013-07-09","y":2013,"f":"ODI","t":"actual"},{"m":154,"r":2,"o":"SriLanka","g":"PortofSpain","d":"2013-07-11","y":2013,"f":"ODI","t":"actual"},{"m":155,"r":115,"o":"Zimbabwe","g":"Harare","d":"2013-07-24","y":2013,"f":"ODI","t":"actual"},{"m":156,"r":14,"o":"Zimbabwe","g":"Harare","d":"2013-07-26","y":2013,"f":"ODI","t":"actual"},{"m":157,"r":68,"o":"Zimbabwe","g":"Harare","d":"2013-07-28","y":2013,"f":"ODI","t":"actual"},{"m":158,"r":29,"o":"Australia","g":"Rajkot","d":"2013-10-10","y":2013,"f":"T20","t":"actual"},{"m":159,"r":61,"o":"Australia","g":"Pune","d":"2013-10-13","y":2013,"f":"ODI","t":"actual"},{"m":160,"r":100,"o":"Australia","g":"Jaipur","d":"2013-10-16","y":2013,"f":"ODI","t":"actual"},{"m":161,"r":68,"o":"Australia","g":"Mohali","d":"2013-10-19","y":2013,"f":"ODI","t":"actual"},{"m":162,"r":115,"o":"Australia","g":"Nagpur","d":"2013-10-30","y":2013,"f":"ODI","t":"actual"},{"m":163,"r":0,"o":"Australia","g":"Bengaluru","d":"2013-11-02","y":2013,"f":"ODI","t":"actual"},{"m":164,"r":3,"o":"WestIndies","g":"Kolkata","d":"2013-11-06","y":2013,"f":"Test","t":"actual"},{"m":165,"r":57,"o":"WestIndies","g":"Wankhede","d":"2013-11-14","y":2013,"f":"Test","t":"actual"},{"m":166,"r":86,"o":"WestIndies","g":"Kochi","d":"2013-11-21","y":2013,"f":"ODI","t":"actual"},{"m":167,"r":99,"o":"WestIndies","g":"Visakhapatnam","d":"2013-11-24","y":2013,"f":"ODI","t":"actual"},{"m":168,"r":19,"o":"WestIndies","g":"Kanpur","d":"2013-11-27","y":2013,"f":"ODI","t":"actual"},{"m":169,"r":31,"o":"SouthAfrica","g":"Johannesburg","d":"2013-12-05","y":2013,"f":"ODI","t":"actual"},{"m":170,"r":0,"o":"SouthAfrica","g":"Durban","d":"2013-12-08","y":2013,"f":"ODI","t":"actual"},{"m":171,"r":119,"o":"SouthAfrica","g":"Johannesburg","d":"2013-12-18","y":2013,"f":"Test","t":"actual"},{"m":172,"r":96,"o":"SouthAfrica","g":"Johannesburg","d":"2013-12-18","y":2013,"f":"Test","t":"actual"},{"m":173,"r":46,"o":"SouthAfrica","g":"Durban","d":"2013-12-26","y":2013,"f":"Test","t":"actual"},{"m":174,"r":11,"o":"SouthAfrica","g":"Durban","d":"2013-12-26","y":2013,"f":"Test","t":"actual"},{"m":175,"r":123,"o":"NewZealand","g":"Napier","d":"2014-01-19","y":2014,"f":"ODI","t":"actual"},{"m":176,"r":78,"o":"NewZealand","g":"Hamilton","d":"2014-01-22","y":2014,"f":"ODI","t":"actual"},{"m":177,"r":6,"o":"NewZealand","g":"Auckland","d":"2014-01-25","y":2014,"f":"ODI","t":"actual"},{"m":178,"r":2,"o":"NewZealand","g":"Hamilton","d":"2014-01-28","y":2014,"f":"ODI","t":"actual"},{"m":179,"r":82,"o":"NewZealand","g":"Wellington","d":"2014-01-31","y":2014,"f":"ODI","t":"actual"},{"m":180,"r":4,"o":"NewZealand","g":"Auckland","d":"2014-02-06","y":2014,"f":"Test","t":"actual"},{"m":181,"r":67,"o":"NewZealand","g":"Auckland","d":"2014-02-06","y":2014,"f":"Test","t":"actual"},{"m":182,"r":38,"o":"NewZealand","g":"Wellington","d":"2014-02-14","y":2014,"f":"Test","t":"actual"},{"m":183,"r":105,"o":"NewZealand","g":"Wellington","d":"2014-02-14","y":2014,"f":"Test","t":"actual"},{"m":184,"r":136,"o":"Bangladesh","g":"Fatullah","d":"2014-02-26","y":2014,"f":"ODI","t":"actual"},{"m":185,"r":48,"o":"SriLanka","g":"Fatullah","d":"2014-02-28","y":2014,"f":"ODI","t":"actual"},{"m":186,"r":5,"o":"Pakistan","g":"Mirpur","d":"2014-03-02","y":2014,"f":"ODI","t":"actual"},{"m":187,"r":36,"o":"Pakistan","g":"Mirpur","d":"2014-03-21","y":2014,"f":"T20","t":"actual"},{"m":188,"r":54,"o":"WestIndies","g":"Mirpur","d":"2014-03-23","y":2014,"f":"T20","t":"actual"},{"m":189,"r":57,"o":"Bangladesh","g":"Mirpur","d":"2014-03-28","y":2014,"f":"T20","t":"actual"},{"m":190,"r":23,"o":"Australia","g":"Mirpur","d":"2014-03-30","y":2014,"f":"T20","t":"actual"},{"m":191,"r":72,"o":"SouthAfrica","g":"Mirpur","d":"2014-04-04","y":2014,"f":"T20","t":"actual"},{"m":192,"r":77,"o":"SriLanka","g":"Mirpur","d":"2014-04-06","y":2014,"f":"T20","t":"actual"},{"m":193,"r":1,"o":"England","g":"Nottingham","d":"2014-07-09","y":2014,"f":"Test","t":"actual"},{"m":194,"r":8,"o":"England","g":"Nottingham","d":"2014-07-09","y":2014,"f":"Test","t":"actual"},{"m":195,"r":25,"o":"England","g":"Lord's","d":"2014-07-17","y":2014,"f":"Test","t":"actual"},{"m":196,"r":0,"o":"England","g":"Lord's","d":"2014-07-17","y":2014,"f":"Test","t":"actual"},{"m":197,"r":39,"o":"England","g":"Southampton","d":"2014-07-27","y":2014,"f":"Test","t":"actual"},{"m":198,"r":28,"o":"England","g":"Southampton","d":"2014-07-27","y":2014,"f":"Test","t":"actual"},{"m":199,"r":0,"o":"England","g":"Manchester","d":"2014-08-07","y":2014,"f":"Test","t":"actual"},{"m":200,"r":7,"o":"England","g":"Manchester","d":"2014-08-07","y":2014,"f":"Test","t":"actual"},{"m":201,"r":6,"o":"England","g":"TheOval","d":"2014-08-15","y":2014,"f":"Test","t":"actual"},{"m":202,"r":20,"o":"England","g":"TheOval","d":"2014-08-15","y":2014,"f":"Test","t":"actual"},{"m":203,"r":0,"o":"England","g":"Cardiff","d":"2014-08-27","y":2014,"f":"ODI","t":"actual"},{"m":204,"r":40,"o":"England","g":"Nottingham","d":"2014-08-30","y":2014,"f":"ODI","t":"actual"},{"m":205,"r":1,"o":"England","g":"Birmingham","d":"2014-09-02","y":2014,"f":"ODI","t":"actual"},{"m":206,"r":13,"o":"England","g":"Leeds","d":"2014-09-05","y":2014,"f":"ODI","t":"actual"},{"m":207,"r":66,"o":"England","g":"Birmingham","d":"2014-09-07","y":2014,"f":"T20","t":"actual"},{"m":208,"r":2,"o":"WestIndies","g":"Kochi","d":"2014-10-08","y":2014,"f":"ODI","t":"actual"},{"m":209,"r":62,"o":"WestIndies","g":"Delhi","d":"2014-10-11","y":2014,"f":"ODI","t":"actual"},{"m":210,"r":127,"o":"WestIndies","g":"Dharamsala","d":"2014-10-17","y":2014,"f":"ODI","t":"actual"},{"m":211,"r":22,"o":"SriLanka","g":"Cuttack","d":"2014-11-02","y":2014,"f":"ODI","t":"actual"},{"m":212,"r":49,"o":"SriLanka","g":"Ahmedabad","d":"2014-11-06","y":2014,"f":"ODI","t":"actual"},{"m":213,"r":53,"o":"SriLanka","g":"Hyderabad(Deccan)","d":"2014-11-09","y":2014,"f":"ODI","t":"actual"},{"m":214,"r":66,"o":"SriLanka","g":"Kolkata","d":"2014-11-13","y":2014,"f":"ODI","t":"actual"},{"m":215,"r":139,"o":"SriLanka","g":"Ranchi","d":"2014-11-16","y":2014,"f":"ODI","t":"actual"},{"m":216,"r":115,"o":"Australia","g":"Adelaide","d":"2014-12-09","y":2014,"f":"Test","t":"actual"},{"m":217,"r":141,"o":"Australia","g":"Adelaide","d":"2014-12-09","y":2014,"f":"Test","t":"actual"},{"m":218,"r":19,"o":"Australia","g":"Brisbane","d":"2014-12-17","y":2014,"f":"Test","t":"actual"},{"m":219,"r":1,"o":"Australia","g":"Brisbane","d":"2014-12-17","y":2014,"f":"Test","t":"actual"},{"m":220,"r":169,"o":"Australia","g":"Melbourne","d":"2014-12-26","y":2014,"f":"Test","t":"actual"},{"m":221,"r":54,"o":"Australia","g":"Melbourne","d":"2014-12-26","y":2014,"f":"Test","t":"actual"},{"m":222,"r":147,"o":"Australia","g":"Sydney","d":"2015-01-06","y":2015,"f":"Test","t":"actual"},{"m":223,"r":46,"o":"Australia","g":"Sydney","d":"2015-01-06","y":2015,"f":"Test","t":"actual"},{"m":224,"r":9,"o":"Australia","g":"Melbourne","d":"2015-01-18","y":2015,"f":"ODI","t":"actual"},{"m":225,"r":4,"o":"England","g":"Brisbane","d":"2015-01-20","y":2015,"f":"ODI","t":"actual"},{"m":226,"r":3,"o":"Australia","g":"Sydney","d":"2015-01-26","y":2015,"f":"ODI","t":"actual"},{"m":227,"r":8,"o":"England","g":"Perth","d":"2015-01-30","y":2015,"f":"ODI","t":"actual"},{"m":228,"r":107,"o":"Pakistan","g":"Adelaide","d":"2015-02-15","y":2015,"f":"ODI","t":"actual"},{"m":229,"r":46,"o":"SouthAfrica","g":"Melbourne","d":"2015-02-22","y":2015,"f":"ODI","t":"actual"},{"m":230,"r":33,"o":"U.A.E.","g":"Perth","d":"2015-02-28","y":2015,"f":"ODI","t":"actual"},{"m":231,"r":33,"o":"WestIndies","g":"Perth","d":"2015-03-06","y":2015,"f":"ODI","t":"actual"},{"m":232,"r":44,"o":"Ireland","g":"Hamilton","d":"2015-03-10","y":2015,"f":"ODI","t":"actual"},{"m":233,"r":38,"o":"Zimbabwe","g":"Auckland","d":"2015-03-14","y":2015,"f":"ODI","t":"actual"},{"m":234,"r":3,"o":"Bangladesh","g":"Melbourne","d":"2015-03-19","y":2015,"f":"ODI","t":"actual"},{"m":235,"r":1,"o":"Australia","g":"Sydney","d":"2015-03-26","y":2015,"f":"ODI","t":"actual"},{"m":236,"r":14,"o":"Bangladesh","g":"Fatullah","d":"2015-06-10","y":2015,"f":"Test","t":"actual"},{"m":237,"r":1,"o":"Bangladesh","g":"Mirpur","d":"2015-06-18","y":2015,"f":"ODI","t":"actual"},{"m":238,"r":23,"o":"Bangladesh","g":"Mirpur","d":"2015-06-21","y":2015,"f":"ODI","t":"actual"},{"m":239,"r":25,"o":"Bangladesh","g":"Mirpur","d":"2015-06-24","y":2015,"f":"ODI","t":"actual"},{"m":240,"r":103,"o":"SriLanka","g":"Galle","d":"2015-08-12","y":2015,"f":"Test","t":"actual"},{"m":241,"r":3,"o":"SriLanka","g":"Galle","d":"2015-08-12","y":2015,"f":"Test","t":"actual"},{"m":242,"r":78,"o":"SriLanka","g":"Colombo(PSS)","d":"2015-08-20","y":2015,"f":"Test","t":"actual"},{"m":243,"r":10,"o":"SriLanka","g":"Colombo(PSS)","d":"2015-08-20","y":2015,"f":"Test","t":"actual"},{"m":244,"r":18,"o":"SriLanka","g":"Colombo(SSC)","d":"2015-08-28","y":2015,"f":"Test","t":"actual"},{"m":245,"r":21,"o":"SriLanka","g":"Colombo(SSC)","d":"2015-08-28","y":2015,"f":"Test","t":"actual"},{"m":246,"r":43,"o":"SouthAfrica","g":"Dharamsala","d":"2015-10-02","y":2015,"f":"T20","t":"actual"},{"m":247,"r":1,"o":"SouthAfrica","g":"Cuttack","d":"2015-10-05","y":2015,"f":"T20","t":"actual"},{"m":248,"r":11,"o":"SouthAfrica","g":"Kanpur","d":"2015-10-11","y":2015,"f":"ODI","t":"actual"},{"m":249,"r":12,"o":"SouthAfrica","g":"Indore","d":"2015-10-14","y":2015,"f":"ODI","t":"actual"},{"m":250,"r":77,"o":"SouthAfrica","g":"Rajkot","d":"2015-10-18","y":2015,"f":"ODI","t":"actual"},{"m":251,"r":138,"o":"SouthAfrica","g":"Chennai","d":"2015-10-22","y":2015,"f":"ODI","t":"actual"},{"m":252,"r":7,"o":"SouthAfrica","g":"Wankhede","d":"2015-10-25","y":2015,"f":"ODI","t":"actual"},{"m":253,"r":1,"o":"SouthAfrica","g":"Mohali","d":"2015-11-05","y":2015,"f":"Test","t":"actual"},{"m":254,"r":29,"o":"SouthAfrica","g":"Mohali","d":"2015-11-05","y":2015,"f":"Test","t":"actual"},{"m":255,"r":22,"o":"SouthAfrica","g":"Nagpur","d":"2015-11-25","y":2015,"f":"Test","t":"actual"},{"m":256,"r":16,"o":"SouthAfrica","g":"Nagpur","d":"2015-11-25","y":2015,"f":"Test","t":"actual"},{"m":257,"r":44,"o":"SouthAfrica","g":"Delhi","d":"2015-12-03","y":2015,"f":"Test","t":"actual"},{"m":258,"r":88,"o":"SouthAfrica","g":"Delhi","d":"2015-12-03","y":2015,"f":"Test","t":"actual"},{"m":259,"r":91,"o":"Australia","g":"Perth","d":"2016-01-12","y":2016,"f":"ODI","t":"actual"},{"m":260,"r":59,"o":"Australia","g":"Brisbane","d":"2016-01-15","y":2016,"f":"ODI","t":"actual"},{"m":261,"r":117,"o":"Australia","g":"Melbourne","d":"2016-01-17","y":2016,"f":"ODI","t":"actual"},{"m":262,"r":106,"o":"Australia","g":"Canberra","d":"2016-01-20","y":2016,"f":"ODI","t":"actual"},{"m":263,"r":8,"o":"Australia","g":"Sydney","d":"2016-01-23","y":2016,"f":"ODI","t":"actual"},{"m":264,"r":90,"o":"Australia","g":"Adelaide","d":"2016-01-26","y":2016,"f":"T20","t":"actual"},{"m":265,"r":59,"o":"Australia","g":"Melbourne","d":"2016-01-29","y":2016,"f":"T20","t":"actual"},{"m":266,"r":50,"o":"Australia","g":"Sydney","d":"2016-01-31","y":2016,"f":"T20","t":"actual"},{"m":267,"r":7,"o":"Bangladesh","g":"Mirpur","d":"2016-02-24","y":2016,"f":"T20","t":"actual"},{"m":268,"r":49,"o":"Pakistan","g":"Mirpur","d":"2016-02-27","y":2016,"f":"T20","t":"actual"},{"m":269,"r":56,"o":"SriLanka","g":"Mirpur","d":"2016-03-01","y":2016,"f":"T20","t":"actual"},{"m":270,"r":41,"o":"Bangladesh","g":"Mirpur","d":"2016-03-06","y":2016,"f":"T20","t":"actual"},{"m":271,"r":23,"o":"NewZealand","g":"Nagpur","d":"2016-03-15","y":2016,"f":"T20","t":"actual"},{"m":272,"r":55,"o":"Pakistan","g":"Kolkata","d":"2016-03-19","y":2016,"f":"T20","t":"actual"},{"m":273,"r":24,"o":"Bangladesh","g":"Bengaluru","d":"2016-03-23","y":2016,"f":"T20","t":"actual"},{"m":274,"r":82,"o":"Australia","g":"Mohali","d":"2016-03-27","y":2016,"f":"T20","t":"actual"},{"m":275,"r":89,"o":"WestIndies","g":"Wankhede","d":"2016-03-31","y":2016,"f":"T20","t":"actual"},{"m":276,"r":200,"o":"WestIndies","g":"NorthSound","d":"2016-07-21","y":2016,"f":"Test","t":"actual"},{"m":277,"r":44,"o":"WestIndies","g":"Kingston","d":"2016-07-30","y":2016,"f":"Test","t":"actual"},{"m":278,"r":3,"o":"WestIndies","g":"GrosIslet","d":"2016-08-09","y":2016,"f":"Test","t":"actual"},{"m":279,"r":4,"o":"WestIndies","g":"GrosIslet","d":"2016-08-09","y":2016,"f":"Test","t":"actual"},{"m":280,"r":16,"o":"WestIndies","g":"Lauderhill","d":"2016-08-27","y":2016,"f":"T20","t":"actual"},{"m":281,"r":9,"o":"NewZealand","g":"Kanpur","d":"2016-09-22","y":2016,"f":"Test","t":"actual"},{"m":282,"r":18,"o":"NewZealand","g":"Kanpur","d":"2016-09-22","y":2016,"f":"Test","t":"actual"},{"m":283,"r":9,"o":"NewZealand","g":"Kolkata","d":"2016-09-30","y":2016,"f":"Test","t":"actual"},{"m":284,"r":45,"o":"NewZealand","g":"Kolkata","d":"2016-09-30","y":2016,"f":"Test","t":"actual"},{"m":285,"r":211,"o":"NewZealand","g":"Indore","d":"2016-10-08","y":2016,"f":"Test","t":"actual"},{"m":286,"r":17,"o":"NewZealand","g":"Indore","d":"2016-10-08","y":2016,"f":"Test","t":"actual"},{"m":287,"r":85,"o":"NewZealand","g":"Dharamsala","d":"2016-10-16","y":2016,"f":"ODI","t":"actual"},{"m":288,"r":9,"o":"NewZealand","g":"Delhi","d":"2016-10-20","y":2016,"f":"ODI","t":"actual"},{"m":289,"r":154,"o":"NewZealand","g":"Mohali","d":"2016-10-23","y":2016,"f":"ODI","t":"actual"},{"m":290,"r":45,"o":"NewZealand","g":"Ranchi","d":"2016-10-26","y":2016,"f":"ODI","t":"actual"},{"m":291,"r":65,"o":"NewZealand","g":"Visakhapatnam","d":"2016-10-29","y":2016,"f":"ODI","t":"actual"},{"m":292,"r":40,"o":"England","g":"Rajkot","d":"2016-11-09","y":2016,"f":"Test","t":"actual"},{"m":293,"r":49,"o":"England","g":"Rajkot","d":"2016-11-09","y":2016,"f":"Test","t":"actual"},{"m":294,"r":167,"o":"England","g":"Visakhapatnam","d":"2016-11-17","y":2016,"f":"Test","t":"actual"},{"m":295,"r":81,"o":"England","g":"Visakhapatnam","d":"2016-11-17","y":2016,"f":"Test","t":"actual"},{"m":296,"r":62,"o":"England","g":"Mohali","d":"2016-11-26","y":2016,"f":"Test","t":"actual"},{"m":297,"r":6,"o":"England","g":"Mohali","d":"2016-11-26","y":2016,"f":"Test","t":"actual"},{"m":298,"r":235,"o":"England","g":"Wankhede","d":"2016-12-08","y":2016,"f":"Test","t":"actual"},{"m":299,"r":15,"o":"England","g":"Chennai","d":"2016-12-16","y":2016,"f":"Test","t":"actual"},{"m":300,"r":122,"o":"England","g":"Pune","d":"2017-01-15","y":2017,"f":"ODI","t":"actual"},{"m":301,"r":8,"o":"England","g":"Cuttack","d":"2017-01-19","y":2017,"f":"ODI","t":"actual"},{"m":302,"r":55,"o":"England","g":"Kolkata","d":"2017-01-22","y":2017,"f":"ODI","t":"actual"},{"m":303,"r":29,"o":"England","g":"Kanpur","d":"2017-01-26","y":2017,"f":"T20","t":"actual"},{"m":304,"r":21,"o":"England","g":"Nagpur","d":"2017-01-29","y":2017,"f":"T20","t":"actual"},{"m":305,"r":2,"o":"England","g":"Bengaluru","d":"2017-02-01","y":2017,"f":"T20","t":"actual"},{"m":306,"r":204,"o":"Bangladesh","g":"Hyderabad(Deccan)","d":"2017-02-09","y":2017,"f":"Test","t":"actual"},{"m":307,"r":38,"o":"Bangladesh","g":"Hyderabad(Deccan)","d":"2017-02-09","y":2017,"f":"Test","t":"actual"},{"m":308,"r":0,"o":"Australia","g":"Pune","d":"2017-02-23","y":2017,"f":"Test","t":"actual"},{"m":309,"r":13,"o":"Australia","g":"Pune","d":"2017-02-23","y":2017,"f":"Test","t":"actual"},{"m":310,"r":12,"o":"Australia","g":"Bengaluru","d":"2017-03-04","y":2017,"f":"Test","t":"actual"},{"m":311,"r":15,"o":"Australia","g":"Bengaluru","d":"2017-03-04","y":2017,"f":"Test","t":"actual"},{"m":312,"r":6,"o":"Australia","g":"Ranchi","d":"2017-03-16","y":2017,"f":"Test","t":"actual"},{"m":313,"r":81,"o":"Pakistan","g":"Birmingham","d":"2017-06-04","y":2017,"f":"ODI","t":"actual"},{"m":314,"r":0,"o":"SriLanka","g":"TheOval","d":"2017-06-08","y":2017,"f":"ODI","t":"actual"},{"m":315,"r":76,"o":"SouthAfrica","g":"TheOval","d":"2017-06-11","y":2017,"f":"ODI","t":"actual"},{"m":316,"r":96,"o":"Bangladesh","g":"Birmingham","d":"2017-06-15","y":2017,"f":"ODI","t":"actual"},{"m":317,"r":5,"o":"Pakistan","g":"TheOval","d":"2017-06-18","y":2017,"f":"ODI","t":"actual"},{"m":318,"r":32,"o":"WestIndies","g":"PortofSpain","d":"2017-06-23","y":2017,"f":"ODI","t":"actual"},{"m":319,"r":87,"o":"WestIndies","g":"PortofSpain","d":"2017-06-25","y":2017,"f":"ODI","t":"actual"},{"m":320,"r":11,"o":"WestIndies","g":"NorthSound","d":"2017-06-30","y":2017,"f":"ODI","t":"actual"},{"m":321,"r":3,"o":"WestIndies","g":"NorthSound","d":"2017-07-02","y":2017,"f":"ODI","t":"actual"},{"m":322,"r":111,"o":"WestIndies","g":"Kingston","d":"2017-07-06","y":2017,"f":"ODI","t":"actual"},{"m":323,"r":39,"o":"WestIndies","g":"Kingston","d":"2017-07-09","y":2017,"f":"T20","t":"actual"},{"m":324,"r":3,"o":"SriLanka","g":"Galle","d":"2017-07-26","y":2017,"f":"Test","t":"actual"},{"m":325,"r":103,"o":"SriLanka","g":"Galle","d":"2017-07-26","y":2017,"f":"Test","t":"actual"},{"m":326,"r":13,"o":"SriLanka","g":"Colombo(SSC)","d":"2017-08-03","y":2017,"f":"Test","t":"actual"},{"m":327,"r":42,"o":"SriLanka","g":"Pallekele","d":"2017-08-12","y":2017,"f":"Test","t":"actual"},{"m":328,"r":82,"o":"SriLanka","g":"Dambulla","d":"2017-08-20","y":2017,"f":"ODI","t":"actual"},{"m":329,"r":4,"o":"SriLanka","g":"Pallekele","d":"2017-08-24","y":2017,"f":"ODI","t":"actual"},{"m":330,"r":3,"o":"SriLanka","g":"Pallekele","d":"2017-08-27","y":2017,"f":"ODI","t":"actual"},{"m":331,"r":131,"o":"SriLanka","g":"Colombo(RPS)","d":"2017-08-31","y":2017,"f":"ODI","t":"actual"},{"m":332,"r":110,"o":"SriLanka","g":"Colombo(RPS)","d":"2017-09-03","y":2017,"f":"ODI","t":"actual"},{"m":333,"r":82,"o":"SriLanka","g":"Colombo(RPS)","d":"2017-09-06","y":2017,"f":"T20","t":"actual"},{"m":334,"r":0,"o":"Australia","g":"Chennai","d":"2017-09-17","y":2017,"f":"ODI","t":"actual"},{"m":335,"r":92,"o":"Australia","g":"Kolkata","d":"2017-09-21","y":2017,"f":"ODI","t":"actual"},{"m":336,"r":28,"o":"Australia","g":"Indore","d":"2017-09-24","y":2017,"f":"ODI","t":"actual"},{"m":337,"r":21,"o":"Australia","g":"Bengaluru","d":"2017-09-28","y":2017,"f":"ODI","t":"actual"},{"m":338,"r":39,"o":"Australia","g":"Nagpur","d":"2017-10-01","y":2017,"f":"ODI","t":"actual"},{"m":339,"r":22,"o":"Australia","g":"Ranchi","d":"2017-10-07","y":2017,"f":"T20","t":"actual"},{"m":340,"r":0,"o":"Australia","g":"Guwahati","d":"2017-10-10","y":2017,"f":"T20","t":"actual"},{"m":341,"r":121,"o":"NewZealand","g":"Wankhede","d":"2017-10-22","y":2017,"f":"ODI","t":"actual"},{"m":342,"r":29,"o":"NewZealand","g":"Pune","d":"2017-10-25","y":2017,"f":"ODI","t":"actual"},{"m":343,"r":113,"o":"NewZealand","g":"Kanpur","d":"2017-10-29","y":2017,"f":"ODI","t":"actual"},{"m":344,"r":26,"o":"NewZealand","g":"Delhi","d":"2017-11-01","y":2017,"f":"T20","t":"actual"},{"m":345,"r":65,"o":"NewZealand","g":"Rajkot","d":"2017-11-04","y":2017,"f":"T20","t":"actual"},{"m":346,"r":13,"o":"NewZealand","g":"Thiruvananthapuram","d":"2017-11-07","y":2017,"f":"T20","t":"actual"},{"m":347,"r":0,"o":"SriLanka","g":"Kolkata","d":"2017-11-16","y":2017,"f":"Test","t":"actual"},{"m":348,"r":104,"o":"SriLanka","g":"Kolkata","d":"2017-11-16","y":2017,"f":"Test","t":"actual"},{"m":349,"r":213,"o":"SriLanka","g":"Nagpur","d":"2017-11-24","y":2017,"f":"Test","t":"actual"},{"m":350,"r":243,"o":"SriLanka","g":"Delhi","d":"2017-12-02","y":2017,"f":"Test","t":"actual"},{"m":351,"r":50,"o":"SriLanka","g":"Delhi","d":"2017-12-02","y":2017,"f":"Test","t":"actual"},{"m":352,"r":5,"o":"SouthAfrica","g":"CapeTown","d":"2018-01-05","y":2018,"f":"Test","t":"actual"},{"m":353,"r":28,"o":"SouthAfrica","g":"CapeTown","d":"2018-01-05","y":2018,"f":"Test","t":"actual"},{"m":354,"r":153,"o":"SouthAfrica","g":"Centurion","d":"2018-01-13","y":2018,"f":"Test","t":"actual"},{"m":355,"r":5,"o":"SouthAfrica","g":"Centurion","d":"2018-01-13","y":2018,"f":"Test","t":"actual"},{"m":356,"r":54,"o":"SouthAfrica","g":"Johannesburg","d":"2018-01-24","y":2018,"f":"Test","t":"actual"},{"m":357,"r":41,"o":"SouthAfrica","g":"Johannesburg","d":"2018-01-24","y":2018,"f":"Test","t":"actual"},{"m":358,"r":112,"o":"SouthAfrica","g":"Durban","d":"2018-02-01","y":2018,"f":"ODI","t":"actual"},{"m":359,"r":46,"o":"SouthAfrica","g":"Centurion","d":"2018-02-04","y":2018,"f":"ODI","t":"actual"},{"m":360,"r":160,"o":"SouthAfrica","g":"CapeTown","d":"2018-02-07","y":2018,"f":"ODI","t":"actual"},{"m":361,"r":75,"o":"SouthAfrica","g":"Johannesburg","d":"2018-02-10","y":2018,"f":"ODI","t":"actual"},{"m":362,"r":36,"o":"SouthAfrica","g":"Gqeberha","d":"2018-02-13","y":2018,"f":"ODI","t":"actual"},{"m":363,"r":129,"o":"SouthAfrica","g":"Centurion","d":"2018-02-16","y":2018,"f":"ODI","t":"actual"},{"m":364,"r":26,"o":"SouthAfrica","g":"Johannesburg","d":"2018-02-18","y":2018,"f":"T20","t":"actual"},{"m":365,"r":1,"o":"SouthAfrica","g":"Centurion","d":"2018-02-21","y":2018,"f":"T20","t":"actual"},{"m":366,"r":0,"o":"Ireland","g":"Dublin(Malahide)","d":"2018-06-27","y":2018,"f":"T20","t":"actual"},{"m":367,"r":9,"o":"Ireland","g":"Dublin(Malahide)","d":"2018-06-29","y":2018,"f":"T20","t":"actual"},{"m":368,"r":20,"o":"England","g":"Manchester","d":"2018-07-03","y":2018,"f":"T20","t":"actual"},{"m":369,"r":47,"o":"England","g":"Cardiff","d":"2018-07-06","y":2018,"f":"T20","t":"actual"},{"m":370,"r":43,"o":"England","g":"Bristol","d":"2018-07-08","y":2018,"f":"T20","t":"actual"},{"m":371,"r":75,"o":"England","g":"Nottingham","d":"2018-07-12","y":2018,"f":"ODI","t":"actual"},{"m":372,"r":45,"o":"England","g":"Lord's","d":"2018-07-14","y":2018,"f":"ODI","t":"actual"},{"m":373,"r":71,"o":"England","g":"Leeds","d":"2018-07-17","y":2018,"f":"ODI","t":"actual"},{"m":374,"r":149,"o":"England","g":"Birmingham","d":"2018-08-01","y":2018,"f":"Test","t":"actual"},{"m":375,"r":51,"o":"England","g":"Birmingham","d":"2018-08-01","y":2018,"f":"Test","t":"actual"},{"m":376,"r":23,"o":"England","g":"Lord's","d":"2018-08-09","y":2018,"f":"Test","t":"actual"},{"m":377,"r":17,"o":"England","g":"Lord's","d":"2018-08-09","y":2018,"f":"Test","t":"actual"},{"m":378,"r":97,"o":"England","g":"Nottingham","d":"2018-08-18","y":2018,"f":"Test","t":"actual"},{"m":379,"r":103,"o":"England","g":"Nottingham","d":"2018-08-18","y":2018,"f":"Test","t":"actual"},{"m":380,"r":46,"o":"England","g":"Southampton","d":"2018-08-30","y":2018,"f":"Test","t":"actual"},{"m":381,"r":58,"o":"England","g":"Southampton","d":"2018-08-30","y":2018,"f":"Test","t":"actual"},{"m":382,"r":49,"o":"England","g":"TheOval","d":"2018-09-07","y":2018,"f":"Test","t":"actual"},{"m":383,"r":0,"o":"England","g":"TheOval","d":"2018-09-07","y":2018,"f":"Test","t":"actual"},{"m":384,"r":139,"o":"WestIndies","g":"Rajkot","d":"2018-10-04","y":2018,"f":"Test","t":"actual"},{"m":385,"r":45,"o":"WestIndies","g":"Hyderabad(Deccan)","d":"2018-10-12","y":2018,"f":"Test","t":"actual"},{"m":386,"r":140,"o":"WestIndies","g":"Guwahati","d":"2018-10-21","y":2018,"f":"ODI","t":"actual"},{"m":387,"r":157,"o":"WestIndies","g":"Visakhapatnam","d":"2018-10-24","y":2018,"f":"ODI","t":"actual"},{"m":388,"r":107,"o":"WestIndies","g":"Pune","d":"2018-10-27","y":2018,"f":"ODI","t":"actual"},{"m":389,"r":16,"o":"WestIndies","g":"Brabourne","d":"2018-10-29","y":2018,"f":"ODI","t":"actual"},{"m":390,"r":33,"o":"WestIndies","g":"Thiruvananthapuram","d":"2018-11-01","y":2018,"f":"ODI","t":"actual"},{"m":391,"r":4,"o":"Australia","g":"Brisbane","d":"2018-11-21","y":2018,"f":"T20","t":"actual"},{"m":392,"r":61,"o":"Australia","g":"Sydney","d":"2018-11-25","y":2018,"f":"T20","t":"actual"},{"m":393,"r":3,"o":"Australia","g":"Adelaide","d":"2018-12-06","y":2018,"f":"Test","t":"actual"},{"m":394,"r":34,"o":"Australia","g":"Adelaide","d":"2018-12-06","y":2018,"f":"Test","t":"actual"},{"m":395,"r":123,"o":"Australia","g":"Perth","d":"2018-12-14","y":2018,"f":"Test","t":"actual"},{"m":396,"r":17,"o":"Australia","g":"Perth","d":"2018-12-14","y":2018,"f":"Test","t":"actual"},{"m":397,"r":82,"o":"Australia","g":"Melbourne","d":"2018-12-26","y":2018,"f":"Test","t":"actual"},{"m":398,"r":0,"o":"Australia","g":"Melbourne","d":"2018-12-26","y":2018,"f":"Test","t":"actual"},{"m":399,"r":23,"o":"Australia","g":"Sydney","d":"2019-01-03","y":2019,"f":"Test","t":"actual"},{"m":400,"r":3,"o":"Australia","g":"Sydney","d":"2019-01-12","y":2019,"f":"ODI","t":"actual"},{"m":401,"r":104,"o":"Australia","g":"Adelaide","d":"2019-01-15","y":2019,"f":"ODI","t":"actual"},{"m":402,"r":46,"o":"Australia","g":"Melbourne","d":"2019-01-18","y":2019,"f":"ODI","t":"actual"},{"m":403,"r":45,"o":"NewZealand","g":"Napier","d":"2019-01-23","y":2019,"f":"ODI","t":"actual"},{"m":404,"r":43,"o":"NewZealand","g":"MountMaunganui","d":"2019-01-26","y":2019,"f":"ODI","t":"actual"},{"m":405,"r":60,"o":"NewZealand","g":"MountMaunganui","d":"2019-01-28","y":2019,"f":"ODI","t":"actual"},{"m":406,"r":24,"o":"Australia","g":"Visakhapatnam","d":"2019-02-24","y":2019,"f":"T20","t":"actual"},{"m":407,"r":72,"o":"Australia","g":"Bengaluru","d":"2019-02-27","y":2019,"f":"T20","t":"actual"},{"m":408,"r":44,"o":"Australia","g":"Hyderabad(Deccan)","d":"2019-03-02","y":2019,"f":"ODI","t":"actual"},{"m":409,"r":116,"o":"Australia","g":"Nagpur","d":"2019-03-05","y":2019,"f":"ODI","t":"actual"},{"m":410,"r":123,"o":"Australia","g":"Ranchi","d":"2019-03-08","y":2019,"f":"ODI","t":"actual"},{"m":411,"r":7,"o":"Australia","g":"Mohali","d":"2019-03-10","y":2019,"f":"ODI","t":"actual"},{"m":412,"r":20,"o":"Australia","g":"Delhi","d":"2019-03-13","y":2019,"f":"ODI","t":"actual"},{"m":413,"r":18,"o":"SouthAfrica","g":"Southampton","d":"2019-06-05","y":2019,"f":"ODI","t":"actual"},{"m":414,"r":82,"o":"Australia","g":"TheOval","d":"2019-06-09","y":2019,"f":"ODI","t":"actual"},{"m":415,"r":77,"o":"Pakistan","g":"Manchester","d":"2019-06-16","y":2019,"f":"ODI","t":"actual"},{"m":416,"r":67,"o":"Afghanistan","g":"Southampton","d":"2019-06-22","y":2019,"f":"ODI","t":"actual"},{"m":417,"r":72,"o":"WestIndies","g":"Manchester","d":"2019-06-27","y":2019,"f":"ODI","t":"actual"},{"m":418,"r":66,"o":"England","g":"Birmingham","d":"2019-06-30","y":2019,"f":"ODI","t":"actual"},{"m":419,"r":26,"o":"Bangladesh","g":"Birmingham","d":"2019-07-02","y":2019,"f":"ODI","t":"actual"},{"m":420,"r":34,"o":"SriLanka","g":"Leeds","d":"2019-07-06","y":2019,"f":"ODI","t":"actual"},{"m":421,"r":1,"o":"NewZealand","g":"Manchester","d":"2019-07-09","y":2019,"f":"ODI","t":"actual"},{"m":422,"r":19,"o":"WestIndies","g":"Lauderhill","d":"2019-08-03","y":2019,"f":"T20","t":"actual"},{"m":423,"r":28,"o":"WestIndies","g":"Lauderhill","d":"2019-08-04","y":2019,"f":"T20","t":"actual"},{"m":424,"r":59,"o":"WestIndies","g":"Providence","d":"2019-08-06","y":2019,"f":"T20","t":"actual"},{"m":425,"r":120,"o":"WestIndies","g":"PortofSpain","d":"2019-08-11","y":2019,"f":"ODI","t":"actual"},{"m":426,"r":114,"o":"WestIndies","g":"PortofSpain","d":"2019-08-14","y":2019,"f":"ODI","t":"actual"},{"m":427,"r":9,"o":"WestIndies","g":"NorthSound","d":"2019-08-22","y":2019,"f":"Test","t":"actual"},{"m":428,"r":51,"o":"WestIndies","g":"NorthSound","d":"2019-08-22","y":2019,"f":"Test","t":"actual"},{"m":429,"r":76,"o":"WestIndies","g":"Kingston","d":"2019-08-30","y":2019,"f":"Test","t":"actual"},{"m":430,"r":0,"o":"WestIndies","g":"Kingston","d":"2019-08-30","y":2019,"f":"Test","t":"actual"},{"m":431,"r":72,"o":"SouthAfrica","g":"Mohali","d":"2019-09-18","y":2019,"f":"T20","t":"actual"},{"m":432,"r":9,"o":"SouthAfrica","g":"Bengaluru","d":"2019-09-22","y":2019,"f":"T20","t":"actual"},{"m":433,"r":20,"o":"SouthAfrica","g":"Visakhapatnam","d":"2019-10-02","y":2019,"f":"Test","t":"actual"},{"m":434,"r":31,"o":"SouthAfrica","g":"Visakhapatnam","d":"2019-10-02","y":2019,"f":"Test","t":"actual"},{"m":435,"r":254,"o":"SouthAfrica","g":"Pune","d":"2019-10-10","y":2019,"f":"Test","t":"actual"},{"m":436,"r":12,"o":"SouthAfrica","g":"Ranchi","d":"2019-10-19","y":2019,"f":"Test","t":"actual"},{"m":437,"r":0,"o":"Bangladesh","g":"Indore","d":"2019-11-14","y":2019,"f":"Test","t":"actual"},{"m":438,"r":136,"o":"Bangladesh","g":"Kolkata","d":"2019-11-22","y":2019,"f":"Test","t":"actual"},{"m":439,"r":94,"o":"WestIndies","g":"Hyderabad(Deccan)","d":"2019-12-06","y":2019,"f":"T20","t":"actual"},{"m":440,"r":19,"o":"WestIndies","g":"Thiruvananthapuram","d":"2019-12-08","y":2019,"f":"T20","t":"actual"},{"m":441,"r":70,"o":"WestIndies","g":"Wankhede","d":"2019-12-11","y":2019,"f":"T20","t":"actual"},{"m":442,"r":4,"o":"WestIndies","g":"Chennai","d":"2019-12-15","y":2019,"f":"ODI","t":"actual"},{"m":443,"r":0,"o":"WestIndies","g":"Visakhapatnam","d":"2019-12-18","y":2019,"f":"ODI","t":"actual"},{"m":444,"r":85,"o":"WestIndies","g":"Cuttack","d":"2019-12-22","y":2019,"f":"ODI","t":"actual"},{"m":445,"r":30,"o":"SriLanka","g":"Indore","d":"2020-01-07","y":2020,"f":"T20","t":"actual"},{"m":446,"r":26,"o":"SriLanka","g":"Pune","d":"2020-01-10","y":2020,"f":"T20","t":"actual"},{"m":447,"r":16,"o":"Australia","g":"Wankhede","d":"2020-01-14","y":2020,"f":"ODI","t":"actual"},{"m":448,"r":78,"o":"Australia","g":"Rajkot","d":"2020-01-17","y":2020,"f":"ODI","t":"actual"},{"m":449,"r":89,"o":"Australia","g":"Bengaluru","d":"2020-01-19","y":2020,"f":"ODI","t":"actual"},{"m":450,"r":45,"o":"NewZealand","g":"Auckland","d":"2020-01-24","y":2020,"f":"T20","t":"actual"},{"m":451,"r":11,"o":"NewZealand","g":"Auckland","d":"2020-01-26","y":2020,"f":"T20","t":"actual"},{"m":452,"r":38,"o":"NewZealand","g":"Hamilton","d":"2020-01-29","y":2020,"f":"T20","t":"actual"},{"m":453,"r":11,"o":"NewZealand","g":"Wellington","d":"2020-01-31","y":2020,"f":"T20","t":"actual"},{"m":454,"r":51,"o":"NewZealand","g":"Hamilton","d":"2020-02-05","y":2020,"f":"ODI","t":"actual"},{"m":455,"r":15,"o":"NewZealand","g":"Auckland","d":"2020-02-08","y":2020,"f":"ODI","t":"actual"},{"m":456,"r":9,"o":"NewZealand","g":"MountMaunganui","d":"2020-02-11","y":2020,"f":"ODI","t":"actual"},{"m":457,"r":2,"o":"NewZealand","g":"Wellington","d":"2020-02-21","y":2020,"f":"Test","t":"actual"},{"m":458,"r":19,"o":"NewZealand","g":"Wellington","d":"2020-02-21","y":2020,"f":"Test","t":"actual"},{"m":459,"r":3,"o":"NewZealand","g":"Christchurch","d":"2020-02-29","y":2020,"f":"Test","t":"actual"},{"m":460,"r":14,"o":"NewZealand","g":"Christchurch","d":"2020-02-29","y":2020,"f":"Test","t":"actual"},{"m":461,"r":21,"o":"Australia","g":"Sydney","d":"2020-11-27","y":2020,"f":"ODI","t":"actual"},{"m":462,"r":89,"o":"Australia","g":"Sydney","d":"2020-11-29","y":2020,"f":"ODI","t":"actual"},{"m":463,"r":63,"o":"Australia","g":"Canberra","d":"2020-12-02","y":2020,"f":"ODI","t":"actual"},{"m":464,"r":9,"o":"Australia","g":"Canberra","d":"2020-12-04","y":2020,"f":"T20","t":"actual"},{"m":465,"r":40,"o":"Australia","g":"Sydney","d":"2020-12-06","y":2020,"f":"T20","t":"actual"},{"m":466,"r":85,"o":"Australia","g":"Sydney","d":"2020-12-08","y":2020,"f":"T20","t":"actual"},{"m":467,"r":74,"o":"Australia","g":"Adelaide","d":"2020-12-17","y":2020,"f":"Test","t":"actual"},{"m":468,"r":4,"o":"Australia","g":"Adelaide","d":"2020-12-17","y":2020,"f":"Test","t":"actual"},{"m":469,"r":11,"o":"England","g":"Chennai","d":"2021-02-05","y":2021,"f":"Test","t":"actual"},{"m":470,"r":72,"o":"England","g":"Chennai","d":"2021-02-05","y":2021,"f":"Test","t":"actual"},{"m":471,"r":0,"o":"England","g":"Chennai","d":"2021-02-13","y":2021,"f":"Test","t":"actual"},{"m":472,"r":62,"o":"England","g":"Chennai","d":"2021-02-13","y":2021,"f":"Test","t":"actual"},{"m":473,"r":27,"o":"England","g":"Ahmedabad","d":"2021-02-24","y":2021,"f":"Test","t":"actual"},{"m":474,"r":0,"o":"England","g":"Ahmedabad","d":"2021-03-04","y":2021,"f":"Test","t":"actual"},{"m":475,"r":0,"o":"England","g":"Ahmedabad","d":"2021-03-12","y":2021,"f":"T20","t":"actual"},{"m":476,"r":73,"o":"England","g":"Ahmedabad","d":"2021-03-14","y":2021,"f":"T20","t":"actual"},{"m":477,"r":77,"o":"England","g":"Ahmedabad","d":"2021-03-16","y":2021,"f":"T20","t":"actual"},{"m":478,"r":1,"o":"England","g":"Ahmedabad","d":"2021-03-18","y":2021,"f":"T20","t":"actual"},{"m":479,"r":80,"o":"England","g":"Ahmedabad","d":"2021-03-20","y":2021,"f":"T20","t":"actual"},{"m":480,"r":56,"o":"England","g":"Pune","d":"2021-03-23","y":2021,"f":"ODI","t":"actual"},{"m":481,"r":66,"o":"England","g":"Pune","d":"2021-03-26","y":2021,"f":"ODI","t":"actual"},{"m":482,"r":7,"o":"England","g":"Pune","d":"2021-03-28","y":2021,"f":"ODI","t":"actual"},{"m":483,"r":44,"o":"NewZealand","g":"Southampton","d":"2021-06-18","y":2021,"f":"Test","t":"actual"},{"m":484,"r":13,"o":"NewZealand","g":"Southampton","d":"2021-06-18","y":2021,"f":"Test","t":"actual"},{"m":485,"r":0,"o":"England","g":"Nottingham","d":"2021-08-04","y":2021,"f":"Test","t":"actual"},{"m":486,"r":42,"o":"England","g":"Lord's","d":"2021-08-12","y":2021,"f":"Test","t":"actual"},{"m":487,"r":20,"o":"England","g":"Lord's","d":"2021-08-12","y":2021,"f":"Test","t":"actual"},{"m":488,"r":7,"o":"England","g":"Leeds","d":"2021-08-25","y":2021,"f":"Test","t":"actual"},{"m":489,"r":55,"o":"England","g":"Leeds","d":"2021-08-25","y":2021,"f":"Test","t":"actual"},{"m":490,"r":50,"o":"England","g":"TheOval","d":"2021-09-02","y":2021,"f":"Test","t":"actual"},{"m":491,"r":44,"o":"England","g":"TheOval","d":"2021-09-02","y":2021,"f":"Test","t":"actual"},{"m":492,"r":57,"o":"Pakistan","g":"Dubai(DSC)","d":"2021-10-24","y":2021,"f":"T20","t":"actual"},{"m":493,"r":9,"o":"NewZealand","g":"Dubai(DSC)","d":"2021-10-31","y":2021,"f":"T20","t":"actual"},{"m":494,"r":2,"o":"Scotland","g":"Dubai(DSC)","d":"2021-11-05","y":2021,"f":"T20","t":"actual"},{"m":495,"r":0,"o":"NewZealand","g":"Wankhede","d":"2021-12-03","y":2021,"f":"Test","t":"actual"},{"m":496,"r":36,"o":"NewZealand","g":"Wankhede","d":"2021-12-03","y":2021,"f":"Test","t":"actual"},{"m":497,"r":35,"o":"SouthAfrica","g":"Centurion","d":"2021-12-26","y":2021,"f":"Test","t":"actual"},{"m":498,"r":18,"o":"SouthAfrica","g":"Centurion","d":"2021-12-26","y":2021,"f":"Test","t":"actual"},{"m":499,"r":79,"o":"SouthAfrica","g":"CapeTown","d":"2022-01-11","y":2022,"f":"Test","t":"actual"},{"m":500,"r":29,"o":"SouthAfrica","g":"CapeTown","d":"2022-01-11","y":2022,"f":"Test","t":"actual"},{"m":501,"r":51,"o":"SouthAfrica","g":"Paarl","d":"2022-01-19","y":2022,"f":"ODI","t":"actual"},{"m":502,"r":0,"o":"SouthAfrica","g":"Paarl","d":"2022-01-21","y":2022,"f":"ODI","t":"actual"},{"m":503,"r":65,"o":"SouthAfrica","g":"CapeTown","d":"2022-01-23","y":2022,"f":"ODI","t":"actual"},{"m":504,"r":8,"o":"WestIndies","g":"Ahmedabad","d":"2022-02-06","y":2022,"f":"ODI","t":"actual"},{"m":505,"r":18,"o":"WestIndies","g":"Ahmedabad","d":"2022-02-09","y":2022,"f":"ODI","t":"actual"},{"m":506,"r":0,"o":"WestIndies","g":"Ahmedabad","d":"2022-02-11","y":2022,"f":"ODI","t":"actual"},{"m":507,"r":17,"o":"WestIndies","g":"Kolkata","d":"2022-02-16","y":2022,"f":"T20","t":"actual"},{"m":508,"r":52,"o":"WestIndies","g":"Kolkata","d":"2022-02-18","y":2022,"f":"T20","t":"actual"},{"m":509,"r":45,"o":"SriLanka","g":"Mohali","d":"2022-03-04","y":2022,"f":"Test","t":"actual"},{"m":510,"r":23,"o":"SriLanka","g":"Bengaluru","d":"2022-03-12","y":2022,"f":"Test","t":"actual"},{"m":511,"r":13,"o":"SriLanka","g":"Bengaluru","d":"2022-03-12","y":2022,"f":"Test","t":"actual"},{"m":512,"r":11,"o":"England","g":"Birmingham","d":"2022-07-01","y":2022,"f":"Test","t":"actual"},{"m":513,"r":20,"o":"England","g":"Birmingham","d":"2022-07-01","y":2022,"f":"Test","t":"actual"},{"m":514,"r":1,"o":"England","g":"Birmingham","d":"2022-07-09","y":2022,"f":"T20","t":"actual"},{"m":515,"r":11,"o":"England","g":"Nottingham","d":"2022-07-10","y":2022,"f":"T20","t":"actual"},{"m":516,"r":16,"o":"England","g":"Lord's","d":"2022-07-14","y":2022,"f":"ODI","t":"actual"},{"m":517,"r":35,"o":"Pakistan","g":"Dubai(DSC)","d":"2022-08-28","y":2022,"f":"T20","t":"mock"},{"m":518,"r":59,"o":"HongKong","g":"Dubai(DSC)","d":"2022-08-31","y":2022,"f":"T20","t":"mock"},{"m":519,"r":60,"o":"Pakistan","g":"Dubai(DSC)","d":"2022-09-04","y":2022,"f":"T20","t":"mock"},{"m":520,"r":0,"o":"SriLanka","g":"Dubai(DSC)","d":"2022-09-06","y":2022,"f":"T20","t":"mock"},{"m":521,"r":122,"o":"Afghanistan","g":"Dubai(DSC)","d":"2022-09-08","y":2022,"f":"T20","t":"mock"},{"m":522,"r":63,"o":"Australia","g":"Hyderabad(Deccan)","d":"2022-09-25","y":2022,"f":"T20","t":"mock"},{"m":523,"r":49,"o":"SouthAfrica","g":"Guwahati","d":"2022-10-02","y":2022,"f":"T20","t":"mock"},{"m":524,"r":82,"o":"Pakistan","g":"Melbourne","d":"2022-10-23","y":2022,"f":"T20","t":"mock"},{"m":525,"r":62,"o":"Netherlands","g":"Sydney","d":"2022-10-27","y":2022,"f":"T20","t":"mock"},{"m":526,"r":12,"o":"SouthAfrica","g":"Perth","d":"2022-10-30","y":2022,"f":"T20","t":"mock"},{"m":527,"r":26,"o":"Bangladesh","g":"Adelaide","d":"2022-11-02","y":2022,"f":"T20","t":"mock"},{"m":528,"r":16,"o":"Zimbabwe","g":"Melbourne","d":"2022-11-06","y":2022,"f":"T20","t":"mock"},{"m":529,"r":23,"o":"England","g":"Adelaide","d":"2022-11-10","y":2022,"f":"T20","t":"mock"},{"m":530,"r":113,"o":"Bangladesh","g":"Chattogram","d":"2022-12-10","y":2022,"f":"ODI","t":"mock"},{"m":531,"r":113,"o":"SriLanka","g":"Guwahati","d":"2023-01-10","y":2023,"f":"ODI","t":"mock"},{"m":532,"r":4,"o":"SriLanka","g":"Kolkata","d":"2023-01-12","y":2023,"f":"ODI","t":"mock"},{"m":533,"r":166,"o":"SriLanka","g":"Thiruvananthapuram","d":"2023-01-15","y":2023,"f":"ODI","t":"mock"},{"m":534,"r":11,"o":"NewZealand","g":"Hyderabad(Deccan)","d":"2023-01-18","y":2023,"f":"ODI","t":"mock"},{"m":535,"r":36,"o":"NewZealand","g":"Indore","d":"2023-01-24","y":2023,"f":"ODI","t":"mock"},{"m":536,"r":12,"o":"Australia","g":"Nagpur","d":"2023-02-09","y":2023,"f":"Test","t":"mock"},{"m":537,"r":44,"o":"Australia","g":"Delhi","d":"2023-02-17","y":2023,"f":"Test","t":"mock"},{"m":538,"r":20,"o":"Australia","g":"Delhi","d":"2023-02-17","y":2023,"f":"Test","t":"mock"},{"m":539,"r":22,"o":"Australia","g":"Indore","d":"2023-03-01","y":2023,"f":"Test","t":"mock"},{"m":540,"r":13,"o":"Australia","g":"Indore","d":"2023-03-01","y":2023,"f":"Test","t":"mock"},{"m":541,"r":186,"o":"Australia","g":"Ahmedabad","d":"2023-03-09","y":2023,"f":"Test","t":"mock"},{"m":542,"r":31,"o":"Australia","g":"Visakhapatnam","d":"2023-03-19","y":2023,"f":"ODI","t":"mock"},{"m":543,"r":54,"o":"Australia","g":"Chennai","d":"2023-03-22","y":2023,"f":"ODI","t":"mock"},{"m":544,"r":14,"o":"Australia","g":"TheOval","d":"2023-06-07","y":2023,"f":"Test","t":"mock"},{"m":545,"r":49,"o":"Australia","g":"TheOval","d":"2023-06-07","y":2023,"f":"Test","t":"mock"},{"m":546,"r":76,"o":"WestIndies","g":"Roseau","d":"2023-07-12","y":2023,"f":"Test","t":"mock"},{"m":547,"r":121,"o":"WestIndies","g":"PortofSpain","d":"2023-07-20","y":2023,"f":"Test","t":"mock"},{"m":548,"r":3,"o":"Pakistan","g":"Pallekele","d":"2023-09-02","y":2023,"f":"ODI","t":"mock"},{"m":549,"r":122,"o":"Pakistan","g":"Colombo(RPS)","d":"2023-09-10","y":2023,"f":"ODI","t":"mock"},{"m":550,"r":3,"o":"SriLanka","g":"Colombo(RPS)","d":"2023-09-12","y":2023,"f":"ODI","t":"mock"},{"m":551,"r":56,"o":"Australia","g":"Rajkot","d":"2023-09-27","y":2023,"f":"ODI","t":"mock"},{"m":552,"r":85,"o":"Australia","g":"Chennai","d":"2023-10-08","y":2023,"f":"ODI","t":"mock"},{"m":553,"r":55,"o":"Afghanistan","g":"Delhi","d":"2023-10-11","y":2023,"f":"ODI","t":"mock"},{"m":554,"r":16,"o":"Pakistan","g":"Ahmedabad","d":"2023-10-14","y":2023,"f":"ODI","t":"mock"},{"m":555,"r":103,"o":"Bangladesh","g":"Pune","d":"2023-10-19","y":2023,"f":"ODI","t":"mock"},{"m":556,"r":95,"o":"NewZealand","g":"Dharamsala","d":"2023-10-22","y":2023,"f":"ODI","t":"mock"},{"m":557,"r":0,"o":"England","g":"Lucknow","d":"2023-10-29","y":2023,"f":"ODI","t":"mock"},{"m":558,"r":88,"o":"SriLanka","g":"Wankhede","d":"2023-11-02","y":2023,"f":"ODI","t":"mock"},{"m":559,"r":101,"o":"SouthAfrica","g":"Kolkata","d":"2023-11-05","y":2023,"f":"ODI","t":"mock"},{"m":560,"r":51,"o":"Netherlands","g":"Bengaluru","d":"2023-11-12","y":2023,"f":"ODI","t":"mock"},{"m":561,"r":117,"o":"NewZealand","g":"Wankhede","d":"2023-11-15","y":2023,"f":"ODI","t":"mock"},{"m":562,"r":54,"o":"Australia","g":"Ahmedabad","d":"2023-11-19","y":2023,"f":"ODI","t":"mock"},{"m":563,"r":76,"o":"SouthAfrica","g":"Centurion","d":"2023-12-26","y":2023,"f":"Test","t":"mock"},{"m":564,"r":20,"o":"SouthAfrica","g":"Centurion","d":"2023-12-26","y":2023,"f":"Test","t":"mock"},{"m":565,"r":10,"o":"WestIndies","g":"Kingston","d":"2023-12-29","y":2023,"f":"Test","t":"mock"},{"m":566,"r":21,"o":"WestIndies","g":"Kingston","d":"2023-12-29","y":2023,"f":"Test","t":"mock"},{"m":567,"r":46,"o":"SouthAfrica","g":"CapeTown","d":"2024-01-03","y":2024,"f":"Test","t":"mock"},{"m":568,"r":12,"o":"SouthAfrica","g":"CapeTown","d":"2024-01-03","y":2024,"f":"Test","t":"mock"},{"m":569,"r":29,"o":"Afghanistan","g":"Indore","d":"2024-01-14","y":2024,"f":"T20","t":"mock"},{"m":570,"r":0,"o":"Afghanistan","g":"Bengaluru","d":"2024-01-17","y":2024,"f":"T20","t":"mock"},{"m":571,"r":1,"o":"Ireland","g":"NewYork","d":"2024-06-05","y":2024,"f":"T20","t":"mock"},{"m":572,"r":4,"o":"Pakistan","g":"NewYork","d":"2024-06-09","y":2024,"f":"T20","t":"mock"},{"m":573,"r":0,"o":"U.S.A.","g":"NewYork","d":"2024-06-12","y":2024,"f":"T20","t":"mock"},{"m":574,"r":24,"o":"Afghanistan","g":"Bridgetown","d":"2024-06-20","y":2024,"f":"T20","t":"mock"},{"m":575,"r":37,"o":"Bangladesh","g":"NorthSound","d":"2024-06-22","y":2024,"f":"T20","t":"mock"},{"m":576,"r":0,"o":"Australia","g":"GrosIslet","d":"2024-06-24","y":2024,"f":"T20","t":"mock"},{"m":577,"r":9,"o":"England","g":"Providence","d":"2024-06-27","y":2024,"f":"T20","t":"mock"},{"m":578,"r":76,"o":"SouthAfrica","g":"Bridgetown","d":"2024-06-29","y":2024,"f":"T20","t":"mock"},{"m":579,"r":24,"o":"SriLanka","g":"Colombo(RPS)","d":"2024-08-02","y":2024,"f":"ODI","t":"mock"},{"m":580,"r":14,"o":"SriLanka","g":"Colombo(RPS)","d":"2024-08-04","y":2024,"f":"ODI","t":"mock"},{"m":581,"r":20,"o":"SriLanka","g":"Colombo(RPS)","d":"2024-08-07","y":2024,"f":"ODI","t":"mock"},{"m":582,"r":16,"o":"Bangladesh","g":"Chennai","d":"2024-09-19","y":2024,"f":"Test","t":"mock"},{"m":583,"r":17,"o":"Bangladesh","g":"Chennai","d":"2024-09-19","y":2024,"f":"Test","t":"mock"},{"m":584,"r":47,"o":"Bangladesh","g":"Kanpur","d":"2024-09-27","y":2024,"f":"Test","t":"mock"},{"m":585,"r":70,"o":"NewZealand","g":"Bengaluru","d":"2024-10-16","y":2024,"f":"Test","t":"mock"},{"m":586,"r":100,"o":"Australia","g":"Perth","d":"2024-11-22","y":2024,"f":"Test","t":"mock"},{"m":587,"r":11,"o":"Australia","g":"Adelaide","d":"2024-12-06","y":2024,"f":"Test","t":"mock"},{"m":588,"r":98,"o":"Australia","g":"Melbourne","d":"2024-12-26","y":2024,"f":"Test","t":"mock"},{"m":589,"r":17,"o":"Australia","g":"Sydney","d":"2025-01-03","y":2025,"f":"Test","t":"mock"},{"m":590,"r":6,"o":"Australia","g":"Sydney","d":"2025-01-03","y":2025,"f":"Test","t":"mock"},{"m":591,"r":5,"o":"England","g":"Cuttack","d":"2025-02-09","y":2025,"f":"ODI","t":"mock"},{"m":592,"r":52,"o":"England","g":"Ahmedabad","d":"2025-02-12","y":2025,"f":"ODI","t":"mock"},{"m":593,"r":22,"o":"Bangladesh","g":"Dubai(DSC)","d":"2025-02-20","y":2025,"f":"ODI","t":"mock"},{"m":594,"r":100,"o":"Pakistan","g":"Dubai(DSC)","d":"2025-02-23","y":2025,"f":"ODI","t":"mock"},{"m":595,"r":11,"o":"NewZealand","g":"Dubai(DSC)","d":"2025-03-02","y":2025,"f":"ODI","t":"mock"},{"m":596,"r":84,"o":"Australia","g":"Dubai(DSC)","d":"2025-03-04","y":2025,"f":"ODI","t":"mock"},{"m":597,"r":1,"o":"NewZealand","g":"Dubai(DSC)","d":"2025-03-09","y":2025,"f":"ODI","t":"mock"},{"m":598,"r":0,"o":"Australia","g":"Perth","d":"2025-10-19","y":2025,"f":"ODI","t":"mock"},{"m":599,"r":0,"o":"Australia","g":"Adelaide","d":"2025-10-23","y":2025,"f":"ODI","t":"mock"},{"m":600,"r":74,"o":"Australia","g":"Sydney","d":"2025-10-25","y":2025,"f":"ODI","t":"mock"},{"m":601,"r":104,"o":"SouthAfrica","g":"Ranchi","d":"2025-11-30","y":2025,"f":"ODI","t":"mock"},{"m":602,"r":102,"o":"SouthAfrica","g":"Raipur","d":"2025-12-03","y":2025,"f":"ODI","t":"mock"},{"m":603,"r":65,"o":"SouthAfrica","g":"Visakhapatnam","d":"2025-12-06","y":2025,"f":"ODI","t":"mock"},{"m":604,"r":12,"o":"SriLanka","g":"Guwahati","d":"2025-12-14","y":2025,"f":"ODI","t":"mock"},{"m":605,"r":14,"o":"SriLanka","g":"Kolkata","d":"2025-12-17","y":2025,"f":"ODI","t":"mock"},{"m":606,"r":5,"o":"SriLanka","g":"Pune","d":"2025-12-20","y":2025,"f":"ODI","t":"mock"},{"m":607,"r":93,"o":"NewZealand","g":"Vadodara","d":"2026-01-11","y":2026,"f":"ODI","t":"mock"},{"m":608,"r":23,"o":"NewZealand","g":"Rajkot","d":"2026-01-14","y":2026,"f":"ODI","t":"mock"},{"m":609,"r":112,"o":"NewZealand","g":"Indore","d":"2026-01-18","y":2026,"f":"ODI","t":"mock"},{"m":610,"r":64,"o":"England","g":"Nagpur","d":"2026-02-12","y":2026,"f":"ODI","t":"mock"},{"m":611,"r":38,"o":"England","g":"Wankhede","d":"2026-02-15","y":2026,"f":"ODI","t":"mock"},{"m":612,"r":104,"o":"England","g":"Ahmedabad","d":"2026-02-18","y":2026,"f":"ODI","t":"mock"},{"m":613,"r":14,"o":"Bangladesh","g":"Mirpur","d":"2026-06-18","y":2026,"f":"ODI","t":"mock"},{"m":614,"r":57,"o":"Bangladesh","g":"Mirpur","d":"2026-06-21","y":2026,"f":"ODI","t":"mock"},{"m":615,"r":31,"o":"WestIndies","g":"PortofSpain","d":"2026-08-14","y":2026,"f":"ODI","t":"mock"},{"m":616,"r":108,"o":"WestIndies","g":"Kingston","d":"2026-08-17","y":2026,"f":"ODI","t":"mock"},{"m":617,"r":44,"o":"Australia","g":"Bengaluru","d":"2026-09-19","y":2026,"f":"ODI","t":"mock"},{"m":618,"r":18,"o":"Australia","g":"Hyderabad(Deccan)","d":"2026-09-22","y":2026,"f":"ODI","t":"mock"},{"m":619,"r":61,"o":"Australia","g":"Chennai","d":"2026-09-25","y":2026,"f":"ODI","t":"mock"},{"m":620,"r":7,"o":"SouthAfrica","g":"CapeTown","d":"2026-11-12","y":2026,"f":"ODI","t":"mock"},{"m":621,"r":11,"o":"SouthAfrica","g":"Johannesburg","d":"2026-11-15","y":2026,"f":"ODI","t":"mock"},{"m":622,"r":0,"o":"SriLanka","g":"Colombo(RPS)","d":"2026-12-05","y":2026,"f":"ODI","t":"mock"},{"m":623,"r":107,"o":"SriLanka","g":"Colombo(RPS)","d":"2026-12-08","y":2026,"f":"ODI","t":"mock"}];
+const state = { scope: 'ALL', fmt: 'ALL', yMin: 2008, yMax: 2026, opp: 'ALL', q: '' };
+
+const oppSel = document.getElementById('oppSel');
+[...new Set(RAW.map(d => d.o))].sort().forEach(o => {
+  const opt = document.createElement('option');
+  opt.value = o; opt.textContent = o; oppSel.appendChild(opt);
+});
+
+document.querySelectorAll('#scopePills .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#scopePills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.scope = btn.dataset.scope;
+    render();
+  });
+});
+
+document.querySelectorAll('#formatPills .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#formatPills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.fmt = btn.dataset.fmt;
+    render();
+  });
+});
+
+const yMinEl = document.getElementById('yMin');
+const yMaxEl = document.getElementById('yMax');
+yMinEl.addEventListener('input', () => {
+  state.yMin = Math.min(+yMinEl.value, state.yMax);
+  yMinEl.value = state.yMin;
+  render();
+});
+yMaxEl.addEventListener('input', () => {
+  state.yMax = Math.max(+yMaxEl.value, state.yMin);
+  yMaxEl.value = state.yMax;
+  render();
+});
+oppSel.addEventListener('change', () => { state.opp = oppSel.value; render(); });
+document.getElementById('groundSearch').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById('resetBtn').addEventListener('click', () => {
+  state.scope = 'ALL'; state.fmt = 'ALL'; state.yMin = 2008; state.yMax = 2026; state.opp = 'ALL'; state.q = '';
+  yMinEl.value = 2008; yMaxEl.value = 2026; oppSel.value = 'ALL'; document.getElementById('groundSearch').value = '';
+  document.querySelectorAll('#scopePills .pill').forEach(b => b.classList.toggle('active', b.dataset.scope === 'ALL'));
+  document.querySelectorAll('#formatPills .pill').forEach(b => b.classList.toggle('active', b.dataset.fmt === 'ALL'));
+  render();
+});
+
+function fmtNum(n) { return n.toLocaleString('en-US'); }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function renderBarList(elId, items, color) {
+  const el = document.getElementById(elId);
+  if (!items.length) { el.innerHTML = '<div style="color:var(--muted);font-size:.85rem">No matching data.</div>'; return; }
+  const max = Math.max(...items.map(i => i.val), 1);
+  el.innerHTML = items.map(i => `
+    <div class="bar-row">
+      <div title="${escHtml(i.label)}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(i.label)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(i.val/max*100).toFixed(1)}%;background:${color}"></div></div>
+      <div class="bar-val">${escHtml(i.display || fmtNum(i.val))}</div>
+    </div>`).join('');
+}
+
+const DONUT_COLORS = ['#66c2a5','#fc8d62','#8da0cb','#e78ac3','#a6d854','#ffd92f','#e5c494','#b3b3b3','#38bdf8'];
+
+function renderDonut(rows) {
+  const el = document.getElementById('oppDonut');
+  if (!rows.length) { el.innerHTML = '<div style="color:var(--muted);font-size:.85rem">No matching data.</div>'; return; }
+  const map = {};
+  rows.forEach(d => map[d.o] = (map[d.o] || 0) + 1);
+  const sorted = Object.entries(map).sort((a,b) => b[1] - a[1]);
+  const slices = sorted.slice(0, 8);
+  const others = sorted.slice(8).reduce((s, x) => s + x[1], 0);
+  if (others > 0) slices.push(['Others', others]);
+
+  const total = rows.length;
+  const cx = 100, cy = 100, r = 68, sw = 32;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const arcs = slices.map(([label, val], idx) => {
+    const frac = val / total;
+    const len = frac * circ;
+    const color = DONUT_COLORS[idx % DONUT_COLORS.length];
+    const pct = (frac * 100).toFixed(1);
+    const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${escHtml(label)}: ${val} innings (${pct}%)</title></circle>`;
+    offset += len;
+    return seg;
+  }).join('');
+
+  const legend = slices.map(([label, val], idx) => {
+    const color = DONUT_COLORS[idx % DONUT_COLORS.length];
+    const pct = (val / total * 100).toFixed(1);
+    return `<div class="donut-item" title="${escHtml(label)}: ${val} (${pct}%)"><span class="donut-dot" style="background:${color}"></span><span class="donut-lbl">${escHtml(label)}</span><span class="donut-num">${val} (${pct}%)</span></div>`;
+  }).join('');
+
+  el.innerHTML = `<svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="Innings distribution by opponent">${arcs}<circle cx="${cx}" cy="${cy}" r="${r - sw/2 - 1}" fill="#1e293b"/><text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="22" font-weight="800" fill="#f1f5f9">${fmtNum(total)}</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8">Innings</text></svg><div class="donut-legend">${legend}</div>`;
+}
+
+function renderYearChart(rows) {
+  const container = document.getElementById('yearChart');
+  const byY = {};
+  for (let y = state.yMin; y <= state.yMax; y++) byY[y] = 0;
+  rows.forEach(r => byY[r.y] = (byY[r.y] || 0) + r.r);
+  const years = Object.keys(byY).map(Number).sort((a,b) => a-b);
+  const vals = years.map(y => byY[y]);
+  const max = Math.max(...vals, 100);
+  const W = 900, H = 220, P = 42, PB = 34;
+  const xStep = years.length > 1 ? (W - P*2) / (years.length - 1) : 0;
+  const pts = years.map((y, i) => [years.length > 1 ? P + i*xStep : W/2, H - PB - (vals[i]/max)*(H - PB - 24)]);
+  const line = pts.map((p,i) => (i?'L':'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const area = pts.length ? `${line} L${pts[pts.length-1][0].toFixed(1)},${H-PB} L${pts[0][0].toFixed(1)},${H-PB} Z` : '';
+
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+    const gy = H - PB - f*(H - PB - 24);
+    return `<line x1="${P}" y1="${gy}" x2="${W-P}" y2="${gy}" stroke="#334155" stroke-dasharray="3,4"/>
+            <text x="${P-6}" y="${gy+4}" text-anchor="end" font-size="11" fill="#94a3b8">${fmtNum(Math.round(max*f))}</text>`;
+  }).join('');
+  const labels = pts.map((p,i) => `
+    <circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="${p[0]}" y="${p[1]-9}" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="600">${fmtNum(vals[i])}</text>
+    <text x="${p[0]}" y="${H-12}" text-anchor="middle" font-size="11" fill="#94a3b8">${years[i]}</text>`).join('');
+
+  const peakVal = Math.max(...vals, 0);
+  document.getElementById('trendSub').textContent = peakVal > 0
+    ? `${state.yMin}–${state.yMax} · Peak: ${years[vals.indexOf(peakVal)]} (${fmtNum(peakVal)})`
+    : `${state.yMin}–${state.yMax} · No matching innings`;
+  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}<path d="${area}" fill="rgba(56,189,248,.16)"/><path d="${line}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>${labels}</svg>`;
+}
+
+function render() {
+  document.getElementById('yMinLbl').textContent = state.yMin;
+  document.getElementById('yMaxLbl').textContent = state.yMax;
+  const rows = RAW.filter(d =>
+    (state.scope === 'ALL' || d.t === state.scope) &&
+    (state.fmt === 'ALL' || d.f === state.fmt) &&
+    d.y >= state.yMin && d.y <= state.yMax &&
+    (state.opp === 'ALL' || d.o === state.opp) &&
+    (!state.q || d.g.toLowerCase().includes(state.q))
+  );
+  const actualCount = rows.filter(d => d.t === 'actual').length;
+  const mockCount = rows.filter(d => d.t === 'mock').length;
+  document.getElementById('statusBadge').textContent = !rows.length
+    ? '0 innings shown'
+    : mockCount
+      ? `${fmtNum(rows.length)} inn (${actualCount} actual + ${mockCount} mock)`
+      : `${fmtNum(rows.length)} actual innings`;
+
+  const runs = rows.reduce((s, d) => s + d.r, 0);
+  const avg = rows.length ? (runs / rows.length).toFixed(2) : '0.00';
+  const hiRow = rows.reduce((b, d) => (!b || d.r > b.r ? d : b), null);
+  const c100 = rows.filter(d => d.r >= 100).length;
+  const c50 = rows.filter(d => d.r >= 50 && d.r < 100).length;
+  const ducks = rows.filter(d => d.r === 0).length;
+
+  document.getElementById('kpiGrid').innerHTML = [
+    ['Innings', fmtNum(rows.length), `${state.yMin}–${state.yMax}`, 'var(--text)'],
+    ['Total Runs', fmtNum(runs), `${state.fmt === 'ALL' ? 'All formats' : state.fmt}`, 'var(--accent)'],
+    ['Runs / Innings', avg, 'Total ÷ Innings', 'var(--accent2)'],
+    ['Highest Score', hiRow ? hiRow.r : 0, hiRow ? `${hiRow.o} (${hiRow.f})` : '—', 'var(--accent3)'],
+    ['Centuries (100+)', c100, state.scope === 'actual' ? 'Actual CSV count' : 'Incl. profile mock', 'var(--danger)'],
+    ['Half-Cents (50–99)', c50, `${c100+c50} total 50+`, 'var(--accent)'],
+    ['Ducks (0)', ducks, rows.length ? `${(ducks/rows.length*100).toFixed(1)}%` : '0%', 'var(--muted)'],
+  ].map(([l,v,s,c]) => `<div class="kpi"><div class="label">${l}</div><div class="value" style="color:${c}">${v}</div><div class="sub">${s}</div></div>`).join('');
+
+  const oppMap = {};
+  rows.forEach(d => oppMap[d.o] = (oppMap[d.o] || 0) + d.r);
+  renderBarList('oppBars', Object.entries(oppMap).map(([label,val]) => ({label,val})).sort((a,b)=>b.val-a.val).slice(0,10), 'linear-gradient(90deg,#0284c7,#38bdf8)');
+
+  const fmtMap = {};
+  rows.forEach(d => { if(!fmtMap[d.f]) fmtMap[d.f]={r:0,n:0}; fmtMap[d.f].r+=d.r; fmtMap[d.f].n++; });
+  renderBarList('fmtBars', Object.entries(fmtMap).map(([label,x]) => ({label, val:x.r, display:`${fmtNum(x.r)} (${(x.r/x.n).toFixed(1)})`})).sort((a,b)=>b.val-a.val), 'linear-gradient(90deg,#059669,#10b981)');
+
+  const gMap = {};
+  rows.forEach(d => gMap[d.g] = (gMap[d.g] || 0) + d.r);
+  renderBarList('groundBars', Object.entries(gMap).map(([label,val]) => ({label,val})).sort((a,b)=>b.val-a.val).slice(0,5), 'linear-gradient(90deg,#d97706,#f59e0b)');
+
+  renderDonut(rows);
+  renderYearChart(rows);
+
+  const sortedLog = [...rows].sort((a,b) => b.r - a.r || a.m - b.m).slice(0, 120);
+  document.getElementById('logCount').textContent = `Top ${sortedLog.length} of ${rows.length} innings (sorted by runs)`;
+  document.getElementById('inningsBody').innerHTML = sortedLog.map(d => {
+    const cls = d.r >= 100 ? 'tag-100' : d.r >= 50 ? 'tag-50' : d.r === 0 ? 'tag-0' : '';
+    const srcBadge = d.t === 'mock' ? '<span class="tag-mock">MOCK</span>' : '<span class="tag-actual">ACTUAL</span>';
+    return `<tr><td class="num">${d.m}</td><td>${escHtml(d.d)}</td><td>${escHtml(d.f)}</td><td>${escHtml(d.o)}</td><td>${escHtml(d.g)}</td><td>${srcBadge}</td><td class="num"><span class="${cls}">${d.r}</span></td></tr>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>

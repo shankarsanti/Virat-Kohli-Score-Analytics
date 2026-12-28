@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.vercel/
+*.pbix
+*.pdf
+Pasted *.png
+Sources/
+*.py
+requirements.txt
+LICENSE
+README.md
+Virat Kohli Score DashBoard_pages-to-jpg-0001.jpg
+
